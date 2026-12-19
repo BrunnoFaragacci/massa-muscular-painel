@@ -334,6 +334,50 @@
   .campo-peso{font-size:24px}
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .rodape{margin-bottom:8px}
+
+  /* ===== Treinos prontos + jeito certo/errado (modelo Gemini aprovado 19/12/2026) ===== */
+  .prontos h2{font-size:34px}
+  .filtros-prontos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .prontos-grade{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+  @media(min-width:861px){.prontos-grade{grid-template-columns:1fr 1fr}}
+  .pronto-card{border:1px solid rgba(240,231,216,.8);border-radius:20px;background:#fffefb;box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+  .pronto-faixa{position:relative;height:158px;background:linear-gradient(120deg,#f8ecd7,#f3e2c8 55%,#e9edda)}
+  .pronto-faixa video{width:100%;height:100%;object-fit:cover;display:block}
+  .pronto-corpo{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .pronto-nome{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.25;margin:0 0 8px;color:#26221c}
+  .selo-foco{display:inline-block;align-self:flex-start;background:var(--terracota-suave);color:#a84a28;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+  .pronto-meta{color:var(--suave);font-size:14px;margin:10px 0 0}
+  .pronto-acoes{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:16px}
+  .pronto-acoes .botao{flex:1}
+  .botao-ver{background:none;border:none;font:inherit;font-weight:700;color:var(--terracota);cursor:pointer;min-height:50px;padding:10px 8px;white-space:nowrap}
+  .pronto-detalhe{margin-top:20px;border-top:1px solid var(--linha);padding-top:16px}
+  .pronto-detalhe-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .botao-voltar{background:none;border:none;font:inherit;font-weight:600;color:var(--terracota);cursor:pointer;min-height:44px;padding:8px 2px}
+  .pronto-detalhe-titulo{font-weight:700}
+  .pronto-detalhe-cartao{border:1px solid rgba(240,231,216,.8);border-radius:20px;background:#fffefb;box-shadow:var(--sombra);padding:18px}
+  .pronto-detalhe-faixa{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#f8ecd7,#f3e2c8 55%,#e9edda);margin-bottom:14px}
+  .pronto-detalhe-faixa video{width:100%;height:100%;object-fit:cover;display:block}
+  .pronto-tarjas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 2px}
+  .pronto-descricao{margin:10px 0 0}
+  .pronto-itens{margin-top:6px}
+  .pronto-item{display:flex;gap:14px;align-items:center;padding:12px 2px;border-bottom:1px solid #f3ecdd}
+  .pronto-item:last-child{border-bottom:none}
+  .pronto-item .thumb{width:76px;height:76px;flex:0 0 76px;border-radius:14px;overflow:hidden;background:#fbf6ea}
+  .pronto-item .thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .pronto-item .info{flex:1;min-width:0}
+  .pronto-item .nome{font-weight:700;line-height:1.3}
+  .pronto-item .detalhe{color:var(--suave);font-size:14px;margin:2px 0 6px}
+  .pronto-feedback{font-size:14px;margin-top:12px;color:var(--oliva-escuro);font-weight:600}
+  /* alternancia jeito certo / errado */
+  .alternancia{display:flex;background:#f4eee1;border-radius:999px;padding:4px;gap:4px;margin-top:12px}
+  .alt-botao{flex:1;border:none;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#6f6250;border-radius:999px;min-height:46px;padding:10px 8px;cursor:pointer}
+  .alt-botao.ativo-certo{background:var(--oliva-escuro);color:#fff}
+  .alt-botao.ativo-errado{background:#b3402a;color:#fff}
+  .selo-evitar{position:absolute;top:14px;left:14px;z-index:2;background:#b3402a;color:#fff;font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(96,40,20,.25)}
+  .selo-evitar.oculto{display:none}
+  .erro-jeito{margin-top:12px}
+  .erro-jeito.oculto{display:none}
+  .alt-indisponivel{font-size:13.5px;color:var(--suave);margin-top:8px}
   @media(max-width:860px){
     .wrap{padding:20px 16px calc(112px + env(safe-area-inset-bottom))}
     .cartao{padding:20px 18px;border-radius:20px}
@@ -475,7 +519,7 @@
     {letra:"D",nome:"Ombros e braços",dia:"Sexta",exercicios:["desenvolvimento","elevacao-lateral","rosca-martelo","rosca-unilateral-esq","triceps-polia"]}
   ];
   function exPorId(id){for(var i=0;i<EXERCICIOS.length;i++)if(EXERCICIOS[i].id===id)return EXERCICIOS[i];return null;}
-  function tarjaNivel(ex){var n=(ex&&ex.nivel)||"Iniciante";var c=n==="Avançado"?"nivel-avancado":n==="Médio"?"nivel-medio":"nivel-iniciante";return '<span class="tarja-nivel '+c+'">'+n+'</span>';}
+  function tarjaNivel(ex,prefixo){var n=(typeof ex==="string"?ex:(ex&&ex.nivel))||"Iniciante";var c=n==="Avançado"?"nivel-avancado":n==="Médio"?"nivel-medio":"nivel-iniciante";return '<span class="tarja-nivel '+c+'">'+(prefixo?"Nível: ":"")+n+'</span>';}
   var NIVEIS=["Todos","Iniciante","Médio","Avançado"];
   function icone(nome){
     var paths={
@@ -718,7 +762,7 @@
   }
   function duracaoEstimada(itens){
     var seg=0;
-    itens.forEach(function(it){var ex=exPorId(it.exercicioId);seg+=it.series*(45+(ex?ex.descanso:60));});
+    itens.forEach(function(it){var ex=exPorId(it.exercicioId);var d=it.descanso!=null?it.descanso:(ex?ex.descanso:60);seg+=it.series*(45+d);});
     return Math.round(seg/60);
   }
   function renderMonteLista(){
@@ -980,6 +1024,236 @@
     });
   }
 
+
+  /* ---------- Treinos prontos (catálogo) ---------- */
+  var OBJETIVOS_PRONTOS=["Todos","Ganhar massa","Força","Definição","Braços","Pernas","Corpo todo","Rápido 30 min"];
+  var TREINOS_PRONTOS=[
+    {id:"ganhar-massa-a",nome:"Treino A — Peito e tríceps",objetivo:"Ganhar massa",nivel:"Médio",
+     descricao:"Para quem já treina e quer ganhar massa: peito com volume e tríceps para fechar. É a divisão A da sua semana.",
+     itens:[{exercicioId:"supino-maquina",series:4,reps:"8–12"},{exercicioId:"crucifixo",series:3,reps:"10–15"},{exercicioId:"triceps-polia",series:3,reps:"10–15"},{exercicioId:"triceps-testa",series:3,reps:"10–12"}]},
+    {id:"ganhar-massa-b",nome:"Treino B — Costas e bíceps",objetivo:"Ganhar massa",nivel:"Médio",
+     descricao:"Para quem já treina e quer ganhar massa: costas largas e bíceps, com trabalho unilateral extra para o braço esquerdo. É a divisão B da sua semana.",
+     itens:[{exercicioId:"puxada-alta",series:4,reps:"8–12"},{exercicioId:"remada-maquina",series:4,reps:"8–12"},{exercicioId:"rosca-direta",series:3,reps:"8–12"},{exercicioId:"rosca-unilateral-esq",series:2,reps:"10–12"}]},
+    {id:"ganhar-massa-c",nome:"Treino C — Pernas completo",objetivo:"Ganhar massa",nivel:"Médio",
+     descricao:"Para quem já treina e quer ganhar massa: pernas completas, da coxa à panturrilha. É a divisão C da sua semana.",
+     itens:[{exercicioId:"agachamento-goblet",series:4,reps:"8–12"},{exercicioId:"leg-press",series:4,reps:"10–15"},{exercicioId:"cadeira-extensora",series:3,reps:"10–15"},{exercicioId:"mesa-flexora",series:3,reps:"10–15"},{exercicioId:"panturrilha",series:4,reps:"12–20"}]},
+    {id:"ganhar-massa-d",nome:"Treino D — Ombros e braços",objetivo:"Ganhar massa",nivel:"Médio",
+     descricao:"Para quem já treina e quer ganhar massa: ombros e braços, com trabalho unilateral extra para o braço esquerdo. É a divisão D da sua semana.",
+     itens:[{exercicioId:"desenvolvimento",series:4,reps:"8–12"},{exercicioId:"elevacao-lateral",series:3,reps:"12–15"},{exercicioId:"rosca-martelo",series:3,reps:"10–12"},{exercicioId:"rosca-unilateral-esq",series:2,reps:"10–12"},{exercicioId:"triceps-polia",series:3,reps:"10–15"}]},
+    {id:"corpo-todo-comecar",nome:"Corpo todo para começar",objetivo:"Corpo todo",nivel:"Iniciante",
+     descricao:"Para quem está começando ou voltando com calma: corpo todo em uma sessão, só em máquinas guiadas.",
+     itens:[{exercicioId:"supino-maquina",series:3,reps:"10–12"},{exercicioId:"puxada-alta",series:3,reps:"10–12"},{exercicioId:"cadeira-extensora",series:3,reps:"10–15"},{exercicioId:"mesa-flexora",series:3,reps:"10–15"},{exercicioId:"elevacao-lateral",series:2,reps:"12–15"},{exercicioId:"triceps-polia",series:2,reps:"10–15"}]},
+    {id:"bracos-em-foco",nome:"Braços em foco",objetivo:"Braços",nivel:"Médio",
+     descricao:"Para quem quer dar atenção extra aos braços, que estão um pouco atrás do resto: bíceps e tríceps, com série unilateral extra para o esquerdo.",
+     itens:[{exercicioId:"rosca-direta",series:3,reps:"8–12"},{exercicioId:"rosca-martelo",series:3,reps:"10–12"},{exercicioId:"rosca-unilateral-esq",series:2,reps:"10–12"},{exercicioId:"triceps-polia",series:3,reps:"10–15"},{exercicioId:"triceps-testa",series:3,reps:"10–12"},{exercicioId:"triceps-frances",series:2,reps:"10–12"}]},
+    {id:"pernas-completas",nome:"Pernas completas",objetivo:"Pernas",nivel:"Médio",
+     descricao:"Para quem já treina e quer um dia só de pernas: frente e trás da coxa, lateral do glúteo e panturrilha.",
+     itens:[{exercicioId:"agachamento-goblet",series:4,reps:"8–12"},{exercicioId:"leg-press",series:4,reps:"10–15"},{exercicioId:"cadeira-extensora",series:3,reps:"10–15"},{exercicioId:"mesa-flexora",series:3,reps:"10–15"},{exercicioId:"cadeira-abdutora",series:3,reps:"12–20"},{exercicioId:"panturrilha",series:4,reps:"12–20"}]},
+    {id:"pernas-para-comecar",nome:"Pernas para começar",objetivo:"Pernas",nivel:"Iniciante",
+     descricao:"Para quem está começando: pernas só em máquinas guiadas, sem carga livre, para aprender o movimento com segurança.",
+     itens:[{exercicioId:"cadeira-extensora",series:3,reps:"10–15"},{exercicioId:"mesa-flexora",series:3,reps:"10–15"},{exercicioId:"cadeira-abdutora",series:3,reps:"12–20"},{exercicioId:"cadeira-adutora",series:2,reps:"12–20"},{exercicioId:"panturrilha",series:3,reps:"12–20"}]},
+    {id:"forca-total",nome:"Força total",objetivo:"Força",nivel:"Avançado",
+     descricao:"Para quem já tem base e quer força: movimentos compostos, poucas repetições, carga alta e descanso longo. Técnica primeiro — se a forma quebrar, reduza a carga.",
+     itens:[{exercicioId:"agachamento-goblet",series:4,reps:"4–6",descanso:150},{exercicioId:"leg-press",series:3,reps:"5–6",descanso:150},{exercicioId:"supino-inclinado",series:4,reps:"4–6",descanso:150},{exercicioId:"remada-unilateral",series:3,reps:"5–6 cada lado",descanso:120},{exercicioId:"barra-fixa-assistida",series:3,reps:"4–6",descanso:150},{exercicioId:"desenvolvimento",series:3,reps:"5–6",descanso:120}]},
+    {id:"definicao-corpo-todo",nome:"Definição corpo todo",objetivo:"Definição",nivel:"Médio",
+     descricao:"Para quem quer definição mantendo o músculo: corpo todo com repetições mais altas e descanso curto, em ritmo constante.",
+     itens:[{exercicioId:"supino-maquina",series:3,reps:"12–15",descanso:45},{exercicioId:"remada-maquina",series:3,reps:"12–15",descanso:45},{exercicioId:"leg-press",series:3,reps:"12–15",descanso:45},{exercicioId:"elevacao-lateral",series:3,reps:"12–15",descanso:45},{exercicioId:"rosca-direta",series:3,reps:"12–15",descanso:45},{exercicioId:"triceps-polia",series:3,reps:"12–15",descanso:45},{exercicioId:"prancha",series:3,reps:"30–45s",descanso:45}]},
+    {id:"rapido-30-min",nome:"Rápido 30 min",objetivo:"Rápido 30 min",nivel:"Iniciante",
+     descricao:"Para dias de pouco tempo: só 4 movimentos que rendem muito — empurrar, puxar, pernas e ombros — em cerca de meia hora.",
+     itens:[{exercicioId:"supino-maquina",series:3,reps:"10–12"},{exercicioId:"puxada-alta",series:3,reps:"10–12"},{exercicioId:"leg-press",series:4,reps:"10–12"},{exercicioId:"elevacao-lateral",series:3,reps:"12–15"}]},
+    {id:"retorno-pos-pausa",nome:"Retorno pós-pausa",objetivo:"Corpo todo",nivel:"Iniciante",
+     descricao:"Para retomar depois de uma pausa — e só depois da liberação médica. Cargas bem leves, máquinas guiadas e descanso generoso: é para reativar o corpo, não para forçar. Se sentir dor, pare.",
+     itens:[{exercicioId:"supino-maquina",series:2,reps:"10–12",descanso:90},{exercicioId:"remada-maquina",series:2,reps:"10–12",descanso:90},{exercicioId:"cadeira-extensora",series:2,reps:"10–12",descanso:90},{exercicioId:"mesa-flexora",series:2,reps:"10–12",descanso:90},{exercicioId:"elevacao-lateral",series:2,reps:"12–15",descanso:90},{exercicioId:"triceps-polia",series:2,reps:"10–12",descanso:90}]}
+  ];
+  var prontos={objetivo:"Todos",nivel:"Todos"};
+  function prontoPorId(id){for(var i=0;i<TREINOS_PRONTOS.length;i++)if(TREINOS_PRONTOS[i].id===id)return TREINOS_PRONTOS[i];return null;}
+  function gruposDoTreino(t){
+    var vistos=[];
+    t.itens.forEach(function(it){var ex=exPorId(it.exercicioId);if(ex&&vistos.indexOf(ex.grupo)<0)vistos.push(ex.grupo);});
+    return vistos.join(", ");
+  }
+  function metaDoTreino(t){
+    return duracaoEstimada(t.itens)+" min · "+t.itens.length+" exercícios · "+gruposDoTreino(t);
+  }
+  function prontosHTML(){
+    return '<div class="cartao prontos" id="treinos-prontos"><h2>Treinos prontos</h2>'
+      +'<p class="sub">Rotinas prontas para você só começar — escolha pelo objetivo e pelo seu nível.</p>'
+      +'<div class="filtros-prontos" id="prontos-filtros">'+OBJETIVOS_PRONTOS.map(function(o,i){
+          return '<button class="filtro'+(i===0?" ativo":"")+'" data-pronto-objetivo="'+esc(o)+'">'+esc(o)+'</button>';
+        }).join("")+'</div>'
+      +'<label class="seletor-nivel">Nível: <select id="pronto-nivel" aria-label="Filtrar treinos prontos por nível">'
+      +NIVEIS.map(function(n){return '<option value="'+n+'">'+n+'</option>';}).join("")+'</select></label>'
+      +'<div class="prontos-grade" id="prontos-lista"></div>'
+      +'<div id="pronto-detalhe"></div></div>';
+  }
+  function prontoCardHTML(t){
+    var primeiro=exPorId(t.itens[0].exercicioId);
+    return '<article class="pronto-card"><div class="pronto-faixa">'
+      +(primeiro&&primeiro.video?'<video src="'+primeiro.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo de '+esc(primeiro.nome)+'"></video>':"")
+      +'<span class="tarja-sobreposta">'+tarjaNivel(t.nivel)+'</span></div>'
+      +'<div class="pronto-corpo"><h3 class="pronto-nome">'+esc(t.nome)+'</h3>'
+      +'<span class="selo-foco">Foco: '+esc(t.objetivo)+'</span>'
+      +'<p class="pronto-meta">'+esc(metaDoTreino(t))+'</p>'
+      +'<div class="pronto-acoes"><button class="botao" data-pronto-comecar="'+t.id+'">Começar</button>'
+      +'<button class="botao-ver" data-pronto-ver="'+t.id+'">Ver exercícios</button></div></div></article>';
+  }
+  function iniciarGuiado(titulo,itensCatalogo){
+    var itens=itensCatalogo.map(function(it){
+      return {ex:exPorId(it.exercicioId),series:it.series,reps:String(it.reps),descanso:it.descanso};
+    }).filter(function(it){return it.ex;});
+    var alvo=document.getElementById("modo-treino");
+    alvo.innerHTML=modoTreinoHTML(titulo,itens);
+    ligarModoTreino(alvo,titulo,itens);
+    if(alvo.scrollIntoView)alvo.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function renderProntos(){
+    var lista=TREINOS_PRONTOS.filter(function(t){
+      if(prontos.objetivo!=="Todos"&&t.objetivo!==prontos.objetivo)return false;
+      if(prontos.nivel!=="Todos"&&t.nivel!==prontos.nivel)return false;
+      return true;
+    });
+    var alvo=document.getElementById("prontos-lista");
+    alvo.innerHTML=lista.length?lista.map(prontoCardHTML).join("")
+      :'<div class="vazio">Nenhum treino pronto com essa combinação de objetivo e nível. Tente outro filtro.</div>';
+    alvo.querySelectorAll("[data-pronto-comecar]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var t=prontoPorId(b.getAttribute("data-pronto-comecar"));
+        if(t)iniciarGuiado(t.nome,t.itens);
+      });
+    });
+    alvo.querySelectorAll("[data-pronto-ver]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var t=prontoPorId(b.getAttribute("data-pronto-ver"));
+        if(t)abrirDetalhePronto(t);
+      });
+    });
+  }
+  function abrirDetalhePronto(t){
+    var primeiro=exPorId(t.itens[0].exercicioId);
+    var alvo=document.getElementById("pronto-detalhe");
+    alvo.innerHTML='<div class="pronto-detalhe">'
+      +'<div class="pronto-detalhe-topo"><button class="botao-voltar" id="pronto-voltar">← Voltar aos treinos</button>'
+      +'<span class="pronto-detalhe-titulo">Detalhes do treino</span></div>'
+      +'<div class="pronto-detalhe-cartao"><div class="pronto-detalhe-faixa">'
+      +(primeiro&&primeiro.video?'<video src="'+primeiro.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo de '+esc(primeiro.nome)+'"></video>':"")
+      +'</div><h3 class="pronto-nome" style="font-size:27px">'+esc(t.nome)+'</h3>'
+      +'<div class="pronto-tarjas">'+tarjaNivel(t.nivel)+'<span class="selo-foco">'+esc(t.objetivo)+'</span></div>'
+      +'<p class="pronto-meta">'+esc(metaDoTreino(t))+'</p>'
+      +'<p class="pronto-descricao">'+esc(t.descricao)+'</p></div>'
+      +'<h3 style="margin-top:20px">Exercícios incluídos ('+t.itens.length+')</h3>'
+      +'<div class="pronto-itens">'+t.itens.map(function(it,i){
+          var ex=exPorId(it.exercicioId);if(!ex)return "";
+          return '<div class="pronto-item"><div class="thumb">'
+            +(ex.video?'<video src="'+ex.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo: '+esc(ex.nome)+'"></video>':demoSVG(ex.padrao))
+            +'</div><div class="info"><div class="nome">'+(i+1)+'. '+esc(ex.nome)+'</div>'
+            +'<div class="detalhe">'+it.series+' séries × '+esc(it.reps)+' rep · '+esc(ex.grupo)+'</div>'
+            +tarjaNivel(ex,true)+'</div></div>';
+        }).join("")+'</div>'
+      +'<button class="botao botao-grande" id="pronto-iniciar">Iniciar treino guiado</button>'
+      +'<button class="botao secundario botao-grande" id="pronto-salvar" style="margin-top:10px">Salvar nos meus treinos</button>'
+      +'<p class="pronto-feedback" id="pronto-feedback" aria-live="polite"></p></div>';
+    if(alvo.scrollIntoView)alvo.scrollIntoView({behavior:"smooth",block:"start"});
+    document.getElementById("pronto-voltar").addEventListener("click",function(){
+      alvo.innerHTML="";
+      var secao=document.getElementById("treinos-prontos");
+      if(secao&&secao.scrollIntoView)secao.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    document.getElementById("pronto-iniciar").addEventListener("click",function(){
+      iniciarGuiado(t.nome,t.itens);
+    });
+    document.getElementById("pronto-salvar").addEventListener("click",function(){
+      var salvos=lerJSON("painel-meus-treinos",[]);
+      var existente=-1;
+      salvos.forEach(function(x,i){if(x.nome===t.nome)existente=i;});
+      var registro={nome:t.nome,itens:JSON.parse(JSON.stringify(t.itens))};
+      if(existente>=0)salvos[existente]=registro;else salvos.push(registro);
+      salvarJSON("painel-meus-treinos",salvos);
+      renderMonteSalvos();
+      this.textContent="Salvo nos meus treinos ✓";
+      document.getElementById("pronto-feedback").textContent='Treino "'+t.nome+'" salvo em Meus treinos — você pode editar séries e repetições no Monte seu treino.';
+    });
+  }
+  function ligarProntos(){
+    renderProntos();
+    document.querySelectorAll("[data-pronto-objetivo]").forEach(function(f){
+      f.addEventListener("click",function(){
+        document.querySelectorAll("[data-pronto-objetivo]").forEach(function(x){x.classList.remove("ativo");});
+        f.classList.add("ativo");
+        prontos.objetivo=f.getAttribute("data-pronto-objetivo");
+        renderProntos();
+      });
+    });
+    document.getElementById("pronto-nivel").addEventListener("change",function(){
+      prontos.nivel=this.value;
+      renderProntos();
+    });
+  }
+
+  /* ---------- jeito certo / jeito errado ---------- */
+  function videoErrado(ex){
+    return ex.video?ex.video.replace(/\.mp4$/,"-errado.mp4"):"";
+  }
+  function demoComAlternancia(ex,idDemo){
+    return '<div data-alternancia="'+ex.id+'">'
+      +'<div class="demo demo-grande"'+(idDemo?' id="'+idDemo+'"':"")+'>'+demoHTML(ex)
+      +'<span class="tarja-sobreposta">'+tarjaNivel(ex)+'</span>'
+      +'<span class="selo-evitar oculto" data-selo-evitar>✕ Evite fazer assim</span></div>'
+      +'<div class="alternancia" role="group" aria-label="Jeito certo ou errado: '+esc(ex.nome)+'">'
+      +'<button class="alt-botao ativo-certo" data-jeito="certo" aria-pressed="true">Jeito certo</button>'
+      +'<button class="alt-botao" data-jeito="errado" aria-pressed="false">Jeito errado ✕</button></div>'
+      +'<div class="erro erro-jeito oculto" data-erro-jeito><strong>Evite fazer assim:</strong> '+esc(ex.erro)+'</div>'
+      +'<p class="alt-indisponivel oculto" data-alt-indisponivel></p></div>';
+  }
+  function ligarAlternancias(raiz){
+    raiz.querySelectorAll("[data-alternancia]").forEach(function(bloco){
+      var ex=exPorId(bloco.getAttribute("data-alternancia"));
+      var video=bloco.querySelector("video");
+      if(!ex||!video)return;
+      var btnCerto=bloco.querySelector('[data-jeito="certo"]');
+      var btnErrado=bloco.querySelector('[data-jeito="errado"]');
+      var selo=bloco.querySelector("[data-selo-evitar]");
+      var erroTexto=bloco.querySelector("[data-erro-jeito]");
+      var aviso=bloco.querySelector("[data-alt-indisponivel]");
+      var srcCerto=ex.video,srcErrado=videoErrado(ex),tentandoErrado=false;
+      function mostrar(jeito){
+        var errado=jeito==="errado";
+        btnCerto.classList.toggle("ativo-certo",!errado);
+        btnErrado.classList.toggle("ativo-errado",errado);
+        btnCerto.setAttribute("aria-pressed",String(!errado));
+        btnErrado.setAttribute("aria-pressed",String(errado));
+        selo.classList.toggle("oculto",!errado);
+        erroTexto.classList.toggle("oculto",!errado);
+      }
+      function tocar(){
+        try{var r=video.play&&video.play();if(r&&r.catch)r.catch(function(){});}catch(e){}
+      }
+      video.addEventListener("error",function(){
+        if(!tentandoErrado)return;
+        /* video errado ainda nao existe (404): volta ao certo e esconde a alternancia errada */
+        tentandoErrado=false;
+        video.src=srcCerto;
+        try{video.load&&video.load();}catch(e){}
+        tocar();
+        mostrar("certo");
+        btnErrado.style.display="none";
+        aviso.textContent="O vídeo do jeito errado ainda não está disponível para este exercício.";
+        aviso.classList.remove("oculto");
+      });
+      btnCerto.addEventListener("click",function(){
+        tentandoErrado=false;
+        if(video.getAttribute("src")!==srcCerto){video.src=srcCerto;try{video.load&&video.load();}catch(e){}tocar();}
+        mostrar("certo");
+      });
+      btnErrado.addEventListener("click",function(){
+        tentandoErrado=true;
+        video.src=srcErrado;
+        try{video.load&&video.load();}catch(e){}
+        tocar();
+        mostrar("errado");
+      });
+    });
+  }
+
   /* ---------- treino ---------- */
   function exercicioCard(ex){
     return '<button class="exercicio" data-exercicio="'+ex.id+'">'
@@ -1006,6 +1280,7 @@
     return '<div class="cartao aviso"><h2>Área de treinos</h2>'
       +'<p style="margin:6px 0"><strong>Agora é repouso:</strong> '+esc(P.statusDetail)+' Esta área fica pronta para você começar assim que tiver a liberação médica — nada de antecipar.</p>'
       +'<p class="sub">Divisão sugerida de 4 dias, montada a partir da sua bioimpedância: braços um pouco atrás do resto e lado esquerdo menor, por isso há trabalho unilateral extra para ele. Ajustamos cargas e exercícios conforme sua academia e sua resposta.</p></div>'
+      +prontosHTML()
       +monteHTML()
       +'<div class="cartao"><h2>Sua semana de treino</h2><p class="sub">Toque numa divisão para abrir o modo treino guiado.</p>'
       +'<div class="divisoes">'+DIVISOES.map(function(d){
@@ -1023,7 +1298,7 @@
       +'<div class="cartao"><h2>Seus treinos registrados</h2><div id="historico-treinos"></div></div>';
   }
   function detalheExercicio(ex){
-    return '<div class="cartao" style="margin-top:16px"><div class="demo demo-grande" id="demo-detalhe">'+demoHTML(ex)+'<span class="tarja-sobreposta">'+tarjaNivel(ex)+'</span></div>'
+    return '<div class="cartao" style="margin-top:16px">'+demoComAlternancia(ex,"demo-detalhe")
       +'<h3 class="titulo-exercicio">'+esc(ex.nome)+'</h3>'
       +'<p class="pilulas"><span class="pilula">Músculo-alvo: '+esc(ex.musculo)+'</span><span class="pilula">'+esc(ex.grupo)+'</span><span class="pilula">'+ex.series+' séries × '+esc(ex.reps)+' rep</span><span class="pilula">Descanso '+ex.descanso+'s</span></p>'
       +'<div class="controles"><button class="botao secundario" id="demo-play">Pausar demonstração</button>'
@@ -1050,11 +1325,11 @@
           linhas+='<div class="serie-linha"><label><input type="checkbox" data-serie="'+ex.id+'-'+s+'"> Série '+s+'</label>'
             +'<span class="sub">'+esc(it.reps)+' reps</span>'
             +'<label class="sub" style="font-size:13px">Carga <input type="number" min="0" step="0.5" data-carga="'+ex.id+'" value="'+(cargas[ex.id]!=null?cargas[ex.id]:"")+'" placeholder="kg"> kg</label>'
-            +'<button class="botao secundario" data-descanso="'+ex.descanso+'">Descanso '+ex.descanso+'s</button></div>';
+            +'<button class="botao secundario" data-descanso="'+(it.descanso!=null?it.descanso:ex.descanso)+'">Descanso '+(it.descanso!=null?it.descanso:ex.descanso)+'s</button></div>';
         }
-        return '<div class="guiado-ex"><div class="demo demo-grande">'+demoHTML(ex)+'<span class="tarja-sobreposta">'+tarjaNivel(ex)+'</span></div>'
+        return '<div class="guiado-ex">'+demoComAlternancia(ex)
           +'<h4 class="titulo-exercicio">'+esc(ex.nome)+'</h4>'
-          +'<p class="pilulas"><span class="pilula">Músculo-alvo: '+esc(ex.musculo)+'</span><span class="pilula">'+esc(ex.grupo)+'</span></p>'+linhas+'</div>';
+          +'<p class="pilulas"><span class="pilula">Músculo-alvo: '+esc(ex.musculo)+'</span><span class="pilula">'+esc(ex.grupo)+'</span><span class="pilula">Descanso '+(it.descanso!=null?it.descanso:ex.descanso)+'s</span></p>'+linhas+'</div>';
       }).join("")
       +'<div class="descanso-card oculto" id="descanso-card"><div class="descanso-anel"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="none" stroke="#efe6d4" stroke-width="7"/><circle id="descanso-arco" cx="45" cy="45" r="40" fill="none" stroke="#5c6b3c" stroke-width="7" stroke-linecap="round" transform="rotate(-90 45 45)"/></svg><span id="timer" aria-live="polite">0:00</span></div>'
       +'<div><strong id="descanso-titulo">Tempo de descanso</strong><div class="controles" style="margin:8px 0 0"><button class="botao secundario" id="descanso-pular">Pular</button><button class="botao secundario" id="descanso-mais">+15s</button></div></div></div>'
@@ -1063,6 +1338,7 @@
       +'<p class="sub" id="treino-feedback" style="font-size:14px"></p></div>';
   }
   function ligarModoTreino(alvo,titulo,itens){
+    ligarAlternancias(alvo);
     alvo.querySelectorAll("[data-descanso]").forEach(function(b){
       b.addEventListener("click",function(){iniciarDescanso(parseInt(b.getAttribute("data-descanso"),10));});
     });
@@ -1139,6 +1415,7 @@
 
   atualizarSimulador();
   document.getElementById("historico-treinos").innerHTML=historicoTreinosHTML();
+  ligarProntos();
   ligarMonte();
   ligarRegistro();
 
@@ -1194,6 +1471,7 @@
         var ex=exPorId(card.getAttribute("data-exercicio"));
         var alvo=document.getElementById("detalhe-exercicio");
         alvo.innerHTML=detalheExercicio(ex);
+        ligarAlternancias(alvo);
         alvo.scrollIntoView({behavior:"smooth",block:"start"});
         var demo=document.getElementById("demo-detalhe");
         var video=demo.querySelector("video");
