@@ -397,6 +397,83 @@
     .descanso-card{gap:14px}
     .serie-linha{gap:8px}
   }
+
+  /* ===== Correcao responsividade mobile (print iPhone 19/12/2026) ===== */
+  html,body{max-width:100%;overflow-x:clip}
+  img,video,svg{max-width:100%}
+  .wrap{width:100%}
+  /* grades nunca empurram a pagina: coluna pode encolher abaixo do conteudo */
+  .grade2,.monte-grade,.registro-grade,.prontos-grade{grid-template-columns:minmax(0,1fr)}
+  @media(min-width:861px){
+    .grade2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .monte-grade{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+    .registro-grade{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+    .prontos-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .exercicios{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  }
+  .grade2>*,.monte-grade>*,.registro-grade>*,.prontos-grade>*,.exercicios>*,.kpis>*,.vitais>*,.divisoes>*{min-width:0}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vitais{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+  .divisoes{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+  .filtros,.filtros-prontos{max-width:100%}
+  .filtros{margin-left:0;margin-right:0}
+  .anel-wrap>div,.rosca-wrap>div{min-width:0!important}
+  .legenda{min-width:0}
+  table{max-width:100%}
+  th,td{overflow-wrap:break-word}
+  .seg-palco .silhueta-img{max-width:100%;width:auto}
+  .nav-inferior{width:100%}
+  @media(min-width:861px){.nav-inferior{width:min(620px,calc(100vw - 36px))}}
+  /* iOS: nada de azul padrao em botoes/pilulas/campos */
+  button{-webkit-appearance:none;appearance:none;font:inherit;color:var(--tinta);-webkit-tap-highlight-color:transparent}
+  .filtro{color:var(--tinta)}
+  .filtro.ativo{color:#fff}
+  .botao{color:#fff}
+  .botao.secundario,.botao-pequeno,.botao-ver,.botao-voltar{color:var(--tinta)}
+  .botao-ver,.botao-voltar{color:var(--terracota)}
+  .nav-item{color:#6f675a}
+  .nav-item.ativa{color:var(--terracota)}
+  .alt-botao{color:#6f6250}
+  .alt-botao.ativo-certo,.alt-botao.ativo-errado{color:#fff}
+  .botao-mais{color:#fff}
+  input,select,textarea{font:inherit;color:var(--tinta)}
+  a{color:var(--terracota)}
+  /* linha de serie guiada: duas fileiras no mobile, alvos grandes */
+  .serie-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"serie reps" "carga descanso";column-gap:12px;row-gap:4px;align-items:center;padding:12px 0}
+  .serie-linha .serie-check{grid-area:serie;font-weight:600}
+  .serie-linha .serie-reps{grid-area:reps;color:var(--suave);white-space:nowrap}
+  .serie-linha .serie-carga{grid-area:carga;display:inline-flex;align-items:center;gap:8px;color:var(--suave);font-size:14px}
+  .serie-linha .serie-carga input{width:96px}
+  .serie-linha .serie-descanso{grid-area:descanso;justify-self:end;white-space:nowrap}
+  .montado-item .nome{min-width:0;overflow-wrap:break-word}
+  .pronto-acoes{flex-wrap:wrap}
+  .pronto-acoes .botao{min-width:0}
+  @media(max-width:860px){
+    .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .gordura-linha{grid-template-columns:96px minmax(0,1fr) 64px;gap:8px}
+    .seg-palco .silhueta-img{height:auto;max-height:400px}
+    .ex-info{padding-right:82px}
+    .descanso-card{flex-wrap:wrap}
+  }
+  @media(max-width:380px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .cartao{padding:18px 15px}
+    .ex-thumb{width:76px;height:68px;flex-basis:76px}
+    .ex-mini .thumb{width:76px;height:62px;flex-basis:76px}
+    .pronto-item .thumb{width:62px;height:62px;flex-basis:62px}
+    .kpi{padding:14px 12px}
+    .kpi .valor{font-size:24px}
+    .prontos h2,.titulo-grande{font-size:30px!important}
+  }
+
+  .serie-linha .serie-carga{min-width:0}
+  .serie-linha .serie-carga input{width:76px;min-width:0}
+  .serie-linha .serie-descanso{padding:10px 16px}
+  @media(max-width:860px){
+    .ex-info{padding-right:0}
+    .ex-info .nome{padding-right:86px}
+  }
+  .ex-mini .botao-mais{margin-left:auto}
 </style>
 </head>
 <body>
@@ -594,8 +671,9 @@
     return '<svg viewBox="0 0 200 160" aria-label="Demonstração animada do exercício">'+corpo+extra+'</svg>';
   }
 
+  function posterDe(video){return video?video.replace("videos/","videos/posters/").replace(/\.mp4$/,".jpg"):"";}
   function demoHTML(ex){
-    if(ex.video)return '<video src="'+ex.video+'" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de demonstração: '+esc(ex.nome)+'"></video>';
+    if(ex.video)return '<video src="'+ex.video+'" poster="'+posterDe(ex.video)+'" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de demonstração: '+esc(ex.nome)+'"></video>';
     return demoSVG(ex.padrao);
   }
 
@@ -773,7 +851,7 @@
       return true;
     });
     document.getElementById("monte-lista").innerHTML=lista.length?lista.map(function(ex){
-      return '<div class="ex-mini"><div class="thumb">'+(ex.video?'<video src="'+ex.video+'" muted loop playsinline preload="metadata"></video>':demoSVG(ex.padrao))+'</div>'
+      return '<div class="ex-mini"><div class="thumb">'+(ex.video?'<video src="'+ex.video+'" poster="'+posterDe(ex.video)+'" muted loop playsinline preload="metadata"></video>':demoSVG(ex.padrao))+'</div>'
         +'<div class="info"><div class="nome">'+esc(ex.nome)+'</div><div class="grupo">'+esc(ex.musculo)+' · '+ex.series+' séries × '+esc(ex.reps)+' rep</div></div>'
         +tarjaNivel(ex)
         +'<button class="botao-mais" data-monte-add="'+ex.id+'" aria-label="Adicionar '+esc(ex.nome)+' ao treino">+</button></div>';
@@ -1089,7 +1167,7 @@
   function prontoCardHTML(t){
     var primeiro=exPorId(t.itens[0].exercicioId);
     return '<article class="pronto-card"><div class="pronto-faixa">'
-      +(primeiro&&primeiro.video?'<video src="'+primeiro.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo de '+esc(primeiro.nome)+'"></video>':"")
+      +(primeiro&&primeiro.video?'<video src="'+primeiro.video+'" poster="'+posterDe(primeiro.video)+'" muted loop playsinline preload="metadata" aria-label="Vídeo de '+esc(primeiro.nome)+'"></video>':"")
       +'<span class="tarja-sobreposta">'+tarjaNivel(t.nivel)+'</span></div>'
       +'<div class="pronto-corpo"><h3 class="pronto-nome">'+esc(t.nome)+'</h3>'
       +'<span class="selo-foco">Foco: '+esc(t.objetivo)+'</span>'
@@ -1135,7 +1213,7 @@
       +'<div class="pronto-detalhe-topo"><button class="botao-voltar" id="pronto-voltar">← Voltar aos treinos</button>'
       +'<span class="pronto-detalhe-titulo">Detalhes do treino</span></div>'
       +'<div class="pronto-detalhe-cartao"><div class="pronto-detalhe-faixa">'
-      +(primeiro&&primeiro.video?'<video src="'+primeiro.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo de '+esc(primeiro.nome)+'"></video>':"")
+      +(primeiro&&primeiro.video?'<video src="'+primeiro.video+'" poster="'+posterDe(primeiro.video)+'" muted loop playsinline preload="metadata" aria-label="Vídeo de '+esc(primeiro.nome)+'"></video>':"")
       +'</div><h3 class="pronto-nome" style="font-size:27px">'+esc(t.nome)+'</h3>'
       +'<div class="pronto-tarjas">'+tarjaNivel(t.nivel)+'<span class="selo-foco">'+esc(t.objetivo)+'</span></div>'
       +'<p class="pronto-meta">'+esc(metaDoTreino(t))+'</p>'
@@ -1144,7 +1222,7 @@
       +'<div class="pronto-itens">'+t.itens.map(function(it,i){
           var ex=exPorId(it.exercicioId);if(!ex)return "";
           return '<div class="pronto-item"><div class="thumb">'
-            +(ex.video?'<video src="'+ex.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo: '+esc(ex.nome)+'"></video>':demoSVG(ex.padrao))
+            +(ex.video?'<video src="'+ex.video+'" poster="'+posterDe(ex.video)+'" muted loop playsinline preload="metadata" aria-label="Vídeo: '+esc(ex.nome)+'"></video>':demoSVG(ex.padrao))
             +'</div><div class="info"><div class="nome">'+(i+1)+'. '+esc(ex.nome)+'</div>'
             +'<div class="detalhe">'+it.series+' séries × '+esc(it.reps)+' rep · '+esc(ex.grupo)+'</div>'
             +tarjaNivel(ex,true)+'</div></div>';
@@ -1231,7 +1309,7 @@
         if(!tentandoErrado)return;
         /* video errado ainda nao existe (404): volta ao certo e esconde a alternancia errada */
         tentandoErrado=false;
-        video.src=srcCerto;
+        video.src=srcCerto;video.poster=posterDe(srcCerto);
         try{video.load&&video.load();}catch(e){}
         tocar();
         mostrar("certo");
@@ -1241,12 +1319,12 @@
       });
       btnCerto.addEventListener("click",function(){
         tentandoErrado=false;
-        if(video.getAttribute("src")!==srcCerto){video.src=srcCerto;try{video.load&&video.load();}catch(e){}tocar();}
+        if(video.getAttribute("src")!==srcCerto){video.src=srcCerto;video.poster=posterDe(srcCerto);try{video.load&&video.load();}catch(e){}tocar();}
         mostrar("certo");
       });
       btnErrado.addEventListener("click",function(){
         tentandoErrado=true;
-        video.src=srcErrado;
+        video.src=srcErrado;video.poster=posterDe(srcErrado);
         try{video.load&&video.load();}catch(e){}
         tocar();
         mostrar("errado");
@@ -1257,7 +1335,7 @@
   /* ---------- treino ---------- */
   function exercicioCard(ex){
     return '<button class="exercicio" data-exercicio="'+ex.id+'">'
-      +'<span class="ex-thumb">'+(ex.video?'<video src="'+ex.video+'" muted loop playsinline preload="metadata" aria-label="Vídeo: '+esc(ex.nome)+'"></video>':demoSVG(ex.padrao))+'</span>'
+      +'<span class="ex-thumb">'+(ex.video?'<video src="'+ex.video+'" poster="'+posterDe(ex.video)+'" muted loop playsinline preload="metadata" aria-label="Vídeo: '+esc(ex.nome)+'"></video>':demoSVG(ex.padrao))+'</span>'
       +'<span class="ex-info"><span class="nome">'+esc(ex.nome)+'</span>'
       +'<span class="ex-meta">'+esc(ex.musculo.split(",")[0])+' · '+ex.series+' séries × '+esc(ex.reps)+' rep</span>'
       +'<span class="ex-meta2">'+esc(ex.grupo)+' · descanso '+ex.descanso+'s · toque para ver como fazer</span></span>'
@@ -1322,10 +1400,10 @@
       +itens.map(function(it){
         var ex=it.ex,linhas="";
         for(var s=1;s<=it.series;s++){
-          linhas+='<div class="serie-linha"><label><input type="checkbox" data-serie="'+ex.id+'-'+s+'"> Série '+s+'</label>'
-            +'<span class="sub">'+esc(it.reps)+' reps</span>'
-            +'<label class="sub" style="font-size:13px">Carga <input type="number" min="0" step="0.5" data-carga="'+ex.id+'" value="'+(cargas[ex.id]!=null?cargas[ex.id]:"")+'" placeholder="kg"> kg</label>'
-            +'<button class="botao secundario" data-descanso="'+(it.descanso!=null?it.descanso:ex.descanso)+'">Descanso '+(it.descanso!=null?it.descanso:ex.descanso)+'s</button></div>';
+          linhas+='<div class="serie-linha"><label class="serie-check"><input type="checkbox" data-serie="'+ex.id+'-'+s+'"> Série '+s+'</label>'
+            +'<span class="serie-reps">'+esc(it.reps)+' reps</span>'
+            +'<label class="serie-carga">Carga <input type="number" min="0" step="0.5" inputmode="decimal" data-carga="'+ex.id+'" value="'+(cargas[ex.id]!=null?cargas[ex.id]:"")+'" placeholder="kg" aria-label="Carga da série '+s+' em kg"> kg</label>'
+            +'<button class="botao secundario serie-descanso" data-descanso="'+(it.descanso!=null?it.descanso:ex.descanso)+'">Descanso '+(it.descanso!=null?it.descanso:ex.descanso)+'s</button></div>';
         }
         return '<div class="guiado-ex">'+demoComAlternancia(ex)
           +'<h4 class="titulo-exercicio">'+esc(ex.nome)+'</h4>'
