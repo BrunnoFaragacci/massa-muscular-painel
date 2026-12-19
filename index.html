@@ -689,7 +689,25 @@
      erro:"Descer demais e forçar o ombro. Pare quando o braço estiver paralelo ao chão."},
     {id:"prancha",video:"videos/prancha.mp4",nivel:"Médio",nome:"Prancha",grupo:"Core",musculo:"Abdômen e core",series:3,reps:"30–45s",descanso:60,padrao:"agachar",
      passos:["Antebraços no chão, cotovelos abaixo dos ombros.","Corpo reto da cabeça aos calcanhares, como uma tábua.","Aperte o abdômen e os glúteos, respirando com calma.","Segure o tempo da série sem deixar o quadril cair."],
-     erro:"Empinar o quadril ou deixar a lombar afundar. Se tremer muito, encurte o tempo."}
+     erro:"Empinar o quadril ou deixar a lombar afundar. Se tremer muito, encurte o tempo."},
+    {id:"abdominal-supra",video:"videos/abdominal-supra.mp4",nivel:"Iniciante",nome:"Abdominal supra (crunch)",grupo:"Core",musculo:"Abdômen (parte da frente)",series:3,reps:"12–15",descanso:60,padrao:"agachar",
+     passos:["Deitado, joelhos dobrados e pés apoiados no chão.","Mãos cruzadas no peito ou ao lado da cabeça, sem puxar o pescoço.","Enrole o tronco tirando só os ombros do chão, soltando o ar.","Desça devagar até quase encostar, mantendo a lombar apoiada."],
+     erro:"Puxar o pescoço com as mãos ou subir com impulso sentando inteiro. O movimento é curto e controlado."},
+    {id:"elevacao-pernas",video:"videos/elevacao-pernas.mp4",nivel:"Médio",nome:"Elevação de pernas deitado",grupo:"Core",musculo:"Abdômen (parte inferior)",series:3,reps:"10–12",descanso:60,padrao:"agachar",
+     passos:["Deitado, mãos embaixo do quadril e pernas esticadas.","Suba as pernas juntas até ficarem apontando para o teto.","Mantenha a lombar colada no chão o tempo todo.","Desça devagar, sem deixar os calcanhares tocarem o chão."],
+     erro:"Deixar a lombar arquear e descolar do chão ou balançar as pernas com impulso. Se a lombar sair do chão, dobre um pouco os joelhos."},
+    {id:"abdominal-bicicleta",video:"videos/abdominal-bicicleta.mp4",nivel:"Médio",nome:"Abdominal bicicleta",grupo:"Core",musculo:"Abdômen e oblíquos (laterais)",series:3,reps:"10–12 cada lado",descanso:60,padrao:"agachar",
+     passos:["Deitado, mãos ao lado da cabeça e joelhos dobrados no ar.","Leve o cotovelo direito em direção ao joelho esquerdo, girando o tronco.","Estique a outra perna sem encostar no chão.","Alterne os lados em ritmo controlado, como pedalar devagar."],
+     erro:"Puxar o pescoço ou girar só os braços sem girar o tronco. Quem gira é o tronco; o cotovelo só acompanha."},
+    {id:"prancha-lateral",video:"videos/prancha-lateral.mp4",nivel:"Médio",nome:"Prancha lateral",grupo:"Core",musculo:"Oblíquos e estabilidade do core",series:3,reps:"20–30s cada lado",descanso:60,padrao:"agachar",
+     passos:["Deitado de lado, antebraço no chão e cotovelo abaixo do ombro.","Suba o quadril até o corpo ficar reto, como uma tábua de lado.","Aperte o abdômen e respire com calma, sem girar o tronco.","Segure o tempo da série e troque de lado. Dobre os joelhos para facilitar."],
+     erro:"Deixar o quadril cair ou girar o tronco para frente. Se cair, encurte o tempo ou dobre os joelhos."},
+    {id:"dead-bug",video:"videos/dead-bug.mp4",nivel:"Iniciante",nome:"Dead bug (inseto morto)",grupo:"Core",musculo:"Core profundo e estabilidade",series:3,reps:"8–10 cada lado",descanso:60,padrao:"agachar",
+     passos:["Deitado, braços apontando para o teto e joelhos dobrados a 90 graus.","Estique devagar o braço direito para trás e a perna esquerda para frente.","Mantenha a lombar colada no chão durante todo o movimento.","Volte e alterne os lados, sempre devagar e respirando."],
+     erro:"Deixar a lombar arquear ou fazer rápido demais. Se a lombar sair do chão, diminua a amplitude."},
+    {id:"abdominal-maquina",video:"videos/abdominal-maquina.mp4",nivel:"Iniciante",nome:"Abdominal na máquina",grupo:"Core",musculo:"Abdômen (parte da frente)",series:3,reps:"12–15",descanso:60,padrao:"agachar",
+     passos:["Sente na máquina e ajuste o apoio para ficar firme e confortável.","Segure as alças sem puxar com os braços.","Enrole o tronco contra a resistência, soltando o ar.","Volte devagar até quase a posição inicial, sem relaxar de uma vez."],
+     erro:"Puxar com braços e ombros ou usar impulso com amplitude curta. Quem trabalha é o abdômen, enrolando o tronco."}
 
   ];
   var DIVISOES=[
@@ -1271,7 +1289,7 @@
 
 
   /* ---------- Treinos prontos (catálogo) ---------- */
-  var OBJETIVOS_PRONTOS=["Todos","Ganhar massa","Força","Definição","Braços","Pernas","Corpo todo","Rápido 30 min"];
+  var OBJETIVOS_PRONTOS=["Todos","Ganhar massa","Força","Definição","Braços","Pernas","Abdômen","Corpo todo","Rápido 30 min"];
   var TREINOS_PRONTOS=[
     {id:"ganhar-massa-a",nome:"Treino A — Peito e tríceps",objetivo:"Ganhar massa",nivel:"Médio",
      descricao:"Para quem já treina e quer ganhar massa: peito com volume e tríceps para fechar. É a divisão A da sua semana.",
@@ -1308,7 +1326,10 @@
      itens:[{exercicioId:"supino-maquina",series:3,reps:"10–12"},{exercicioId:"puxada-alta",series:3,reps:"10–12"},{exercicioId:"leg-press",series:4,reps:"10–12"},{exercicioId:"elevacao-lateral",series:3,reps:"12–15"}]},
     {id:"retorno-pos-pausa",nome:"Retorno pós-pausa",objetivo:"Corpo todo",nivel:"Iniciante",
      descricao:"Para retomar depois de uma pausa — e só depois da liberação médica. Cargas bem leves, máquinas guiadas e descanso generoso: é para reativar o corpo, não para forçar. Se sentir dor, pare.",
-     itens:[{exercicioId:"supino-maquina",series:2,reps:"10–12",descanso:90},{exercicioId:"remada-maquina",series:2,reps:"10–12",descanso:90},{exercicioId:"cadeira-extensora",series:2,reps:"10–12",descanso:90},{exercicioId:"mesa-flexora",series:2,reps:"10–12",descanso:90},{exercicioId:"elevacao-lateral",series:2,reps:"12–15",descanso:90},{exercicioId:"triceps-polia",series:2,reps:"10–12",descanso:90}]}
+     itens:[{exercicioId:"supino-maquina",series:2,reps:"10–12",descanso:90},{exercicioId:"remada-maquina",series:2,reps:"10–12",descanso:90},{exercicioId:"cadeira-extensora",series:2,reps:"10–12",descanso:90},{exercicioId:"mesa-flexora",series:2,reps:"10–12",descanso:90},{exercicioId:"elevacao-lateral",series:2,reps:"12–15",descanso:90},{exercicioId:"triceps-polia",series:2,reps:"10–12",descanso:90}]},
+    {id:"abdomen-em-foco",nome:"Abdômen em foco",objetivo:"Abdômen",nivel:"Médio",
+     descricao:"Para fortalecer o abdômen e o core por completo: frente, parte inferior, laterais e estabilidade, em cerca de 20 minutos. Técnica e respiração valem mais que velocidade — se a lombar reclamar, reduza a amplitude.",
+     itens:[{exercicioId:"dead-bug",series:2,reps:"8–10 cada lado",descanso:45},{exercicioId:"abdominal-supra",series:3,reps:"12–15",descanso:45},{exercicioId:"elevacao-pernas",series:3,reps:"10–12",descanso:60},{exercicioId:"abdominal-bicicleta",series:3,reps:"10–12 cada lado",descanso:60},{exercicioId:"prancha-lateral",series:2,reps:"20–30s cada lado",descanso:45},{exercicioId:"prancha",series:2,reps:"30–45s",descanso:60}]}
   ];
   var prontos={objetivo:"Todos",nivel:"Todos"};
   function prontoPorId(id){for(var i=0;i<TREINOS_PRONTOS.length;i++)if(TREINOS_PRONTOS[i].id===id)return TREINOS_PRONTOS[i];return null;}
