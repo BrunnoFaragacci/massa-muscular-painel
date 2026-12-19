@@ -116,6 +116,7 @@
   .exercicio .nome{font-weight:700;font-size:16px;margin:2px 0}
   .demo{background:#fbf6ea;border:1px solid var(--linha);border-radius:14px;display:flex;align-items:center;justify-content:center;min-height:150px;margin:10px 0;overflow:hidden}
   .demo svg{height:150px}
+  .demo video{width:100%;height:100%;max-height:340px;object-fit:cover;display:block;background:#fbf6ea}
   .demo .traco{stroke:#5c6b3c;stroke-width:5;stroke-linecap:round;fill:none}
   .demo .cabeca{fill:none;stroke:#5c6b3c;stroke-width:4}
   .demo .peso{fill:#c0562f}
@@ -177,22 +178,22 @@
 
   /* ---------- exercícios ---------- */
   var EXERCICIOS=[
-    {id:"supino-maquina",nome:"Supino na máquina",grupo:"Peito",musculo:"Peitoral, tríceps e ombro da frente",series:4,reps:"8–12",descanso:90,padrao:"empurrar",
+    {id:"supino-maquina",video:"videos/supino-maquina.mp4",nome:"Supino na máquina",grupo:"Peito",musculo:"Peitoral, tríceps e ombro da frente",series:4,reps:"8–12",descanso:90,padrao:"empurrar",
      passos:["Ajuste o banco para as alças ficarem na altura do meio do peito.","Pés firmes no chão, costas coladas no encosto.","Empurre até quase esticar os cotovelos, sem travar.","Volte devagar até sentir o peito alongar."],
      erro:"Deixar os ombros subirem em direção às orelhas. Mantenha-os para baixo e para trás."},
-    {id:"crucifixo",nome:"Crucifixo na máquina (peck deck)",grupo:"Peito",musculo:"Peitoral",series:3,reps:"10–15",descanso:60,padrao:"crucifixo",
+    {id:"crucifixo",video:"videos/crucifixo.mp4",nome:"Crucifixo na máquina (peck deck)",grupo:"Peito",musculo:"Peitoral",series:3,reps:"10–15",descanso:60,padrao:"crucifixo",
      passos:["Costas coladas, cotovelos levemente dobrados e fixos.","Feche os braços como quem abraça uma árvore.","Aperte o peito por 1 segundo no meio.","Abra devagar até alongar, sem passar da linha do tronco."],
      erro:"Dobrar e esticar o cotovelo durante o movimento — quem trabalha é o peito, não o braço."},
-    {id:"triceps-polia",nome:"Tríceps na polia (corda)",grupo:"Braços",musculo:"Tríceps",series:3,reps:"10–15",descanso:60,padrao:"triceps",
+    {id:"triceps-polia",video:"videos/triceps-polia.mp4",nome:"Tríceps na polia (corda)",grupo:"Braços",musculo:"Tríceps",series:3,reps:"10–15",descanso:60,padrao:"triceps",
      passos:["Cotovelos colados nas costelas, tronco levemente inclinado.","Empurre a corda para baixo até esticar o braço.","Abra as pontas da corda no final.","Suba devagar até o antebraço passar um pouco da horizontal."],
      erro:"Mover o cotovelo para frente e para trás, usando o ombro para ajudar."},
-    {id:"puxada-alta",nome:"Puxada alta (pulldown)",grupo:"Costas",musculo:"Dorsal (costas) e bíceps",series:4,reps:"8–12",descanso:90,padrao:"puxar",
+    {id:"puxada-alta",video:"videos/puxada-alta.mp4",nome:"Puxada alta (pulldown)",grupo:"Costas",musculo:"Dorsal (costas) e bíceps",series:4,reps:"8–12",descanso:90,padrao:"puxar",
      passos:["Pegada um pouco mais aberta que os ombros.","Peito para cima, leve inclinação para trás.","Puxe a barra até a altura do queixo/peito alto, cotovelos para baixo.","Suba devagar até alongar as costas."],
      erro:"Puxar atrás da nuca ou balançar o tronco para ganhar impulso."},
     {id:"remada-maquina",nome:"Remada na máquina",grupo:"Costas",musculo:"Meio das costas e bíceps",series:4,reps:"8–12",descanso:90,padrao:"puxar",
      passos:["Peito apoiado, costas retas.","Puxe as alças em direção à barriga.","Junte as escápulas no final, como quem aperta uma laranja entre elas.","Volte devagar até alongar."],
      erro:"Encolher os ombros e puxar com o pescoço em vez das costas."},
-    {id:"rosca-direta",nome:"Rosca direta (barra ou halteres)",grupo:"Braços",musculo:"Bíceps",series:3,reps:"8–12",descanso:60,padrao:"rosca",
+    {id:"rosca-direta",video:"videos/rosca-direta.mp4",nome:"Rosca direta (barra ou halteres)",grupo:"Braços",musculo:"Bíceps",series:3,reps:"8–12",descanso:60,padrao:"rosca",
      passos:["Cotovelos colados no corpo, palmas para frente.","Suba o peso sem balançar o tronco.","Aperte o bíceps no topo por 1 segundo.","Desça devagar até quase esticar."],
      erro:"Jogar o corpo para trás para levantar mais peso."},
     {id:"rosca-unilateral-esq",nome:"Rosca unilateral — foco no braço esquerdo",grupo:"Braços",musculo:"Bíceps (correção de assimetria)",series:2,reps:"10–12",descanso:60,padrao:"rosca",
@@ -286,6 +287,11 @@
         +'<ellipse class="musculo-alvo" cx="90" cy="122" rx="8" ry="13"/><line x1="60" y1="148" x2="130" y2="148" stroke="#b3a284" stroke-width="3"/>';
     }
     return '<svg viewBox="0 0 200 160" aria-label="Demonstração animada do exercício">'+corpo+extra+'</svg>';
+  }
+
+  function demoHTML(ex){
+    if(ex.video)return '<video src="'+ex.video+'" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de demonstração: '+esc(ex.nome)+'"></video>';
+    return demoSVG(ex.padrao);
   }
 
   /* ---------- blocos ---------- */
@@ -421,7 +427,7 @@
   /* ---------- treino ---------- */
   function exercicioCard(ex){
     return '<button class="exercicio" data-exercicio="'+ex.id+'"><div class="musculo">'+esc(ex.grupo)+' · '+esc(ex.musculo)+'</div>'
-      +'<div class="nome">'+esc(ex.nome)+'</div><div class="demo">'+demoSVG(ex.padrao)+'</div>'
+      +'<div class="nome">'+esc(ex.nome)+'</div><div class="demo">'+demoHTML(ex)+'</div>'
       +'<div class="sub" style="font-size:13px">'+ex.series+' séries de '+esc(ex.reps)+' · descanso '+ex.descanso+'s · toque para ver como fazer</div></button>';
   }
   function treinoHTML(){
@@ -435,7 +441,7 @@
           +'<div class="sub" style="font-size:13px">'+esc(d.dia)+' · '+d.exercicios.length+' exercícios</div>'
           +'<div style="font-size:13px;margin-top:6px">'+d.exercicios.map(function(id){return esc(exPorId(id).nome);}).join(" · ")+'</div></button>';
       }).join("")+'</div><div id="modo-treino"></div></div>'
-      +'<div class="cartao"><h2>Biblioteca de exercícios</h2><p class="sub">Demonstração animada de cada movimento, com passo a passo e o erro mais comum. Toque para abrir.</p>'
+      +'<div class="cartao"><h2>Biblioteca de exercícios</h2><p class="sub">Vídeo de demonstração de cada movimento, com o músculo trabalhado em destaque, passo a passo e o erro mais comum. Toque para abrir.</p>'
       +'<div class="filtros">'+grupos.map(function(g,i){return '<button class="filtro'+(i===0?" ativo":"")+'" data-filtro="'+g+'">'+g+'</button>';}).join("")+'</div>'
       +'<div class="exercicios" id="lista-exercicios">'+EXERCICIOS.map(exercicioCard).join("")+'</div>'
       +'<div id="detalhe-exercicio"></div></div>'
@@ -444,12 +450,12 @@
   function detalheExercicio(ex){
     return '<div class="cartao" style="margin-top:16px"><h3>'+esc(ex.nome)+'</h3>'
       +'<p class="sub">'+esc(ex.musculo)+' · '+ex.series+' séries de '+esc(ex.reps)+' repetições · descanso de '+ex.descanso+' segundos</p>'
-      +'<div class="demo" id="demo-detalhe" style="min-height:220px">'+demoSVG(ex.padrao)+'</div>'
+      +'<div class="demo" id="demo-detalhe" style="min-height:220px">'+demoHTML(ex)+'</div>'
       +'<div class="controles"><button class="botao secundario" id="demo-play">Pausar demonstração</button>'
-      +'<label class="sub" style="font-size:14px">Velocidade <select id="demo-velocidade"><option value="3.4">Lenta</option><option value="2.2" selected>Normal</option><option value="1.3">Rápida</option></select></label></div>'
+      +'<label class="sub" style="font-size:14px">Velocidade <select id="demo-velocidade"><option value="0.6">Lenta</option><option value="1" selected>Normal</option><option value="1.5">Rápida</option></select></label></div>'
       +'<h3>Como fazer</h3><ol class="passos">'+ex.passos.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ol>'
       +'<div class="erro"><strong>Erro mais comum:</strong> '+esc(ex.erro)+'</div>'
-      +'<p class="sub" style="font-size:13px;margin-top:10px">A animação é esquemática, para mostrar o caminho do movimento. Se sentir dor (diferente do esforço muscular), pare e me conte.</p></div>';
+      +'<p class="sub" style="font-size:13px;margin-top:10px">O vídeo mostra o caminho do movimento e o músculo em destaque é o principal trabalhado. Se sentir dor (diferente do esforço muscular), pare e me conte.</p></div>';
   }
   function historicoTreinosHTML(){
     var lista=[];try{lista=JSON.parse(localStorage.getItem("painel-treinos")||"[]");}catch(e){}
@@ -471,7 +477,7 @@
             +'<button class="botao secundario" data-descanso="'+ex.descanso+'">Descanso '+ex.descanso+'s</button></div>';
         }
         return '<div style="margin-top:16px"><strong>'+esc(ex.nome)+'</strong> <span class="sub" style="font-size:13px">('+esc(ex.musculo)+')</span>'
-          +'<div class="demo" style="min-height:130px">'+demoSVG(ex.padrao)+'</div>'+linhas+'</div>';
+          +'<div class="demo" style="min-height:130px">'+demoHTML(ex)+'</div>'+linhas+'</div>';
       }).join("")
       +'<div class="timer" id="timer" aria-live="polite"></div>'
       +'<div class="controles"><button class="botao" id="concluir-treino" data-letra="'+d.letra+'" data-nome="'+esc(d.nome)+'">Concluir treino e registrar</button></div>'
@@ -569,12 +575,19 @@
         alvo.innerHTML=detalheExercicio(ex);
         alvo.scrollIntoView({behavior:"smooth",block:"start"});
         var demo=document.getElementById("demo-detalhe");
+        var video=demo.querySelector("video");
         document.getElementById("demo-play").addEventListener("click",function(){
-          demo.classList.toggle("pausado");
-          this.textContent=demo.classList.contains("pausado")?"Retomar demonstração":"Pausar demonstração";
+          if(video){
+            if(video.paused){video.play();this.textContent="Pausar demonstração";}
+            else{video.pause();this.textContent="Retomar demonstração";}
+          }else{
+            demo.classList.toggle("pausado");
+            this.textContent=demo.classList.contains("pausado")?"Retomar demonstração":"Pausar demonstração";
+          }
         });
         document.getElementById("demo-velocidade").addEventListener("change",function(){
-          demo.querySelectorAll(".anim").forEach(function(a){a.style.animationDuration=this.value+"s";}.bind(this));
+          if(video){video.playbackRate=parseFloat(this.value);}
+          else{demo.querySelectorAll(".anim").forEach(function(a){a.style.animationDuration=(2.2/parseFloat(this.value))+"s";}.bind(this));}
         });
       });
     });
