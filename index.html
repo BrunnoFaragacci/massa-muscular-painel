@@ -161,6 +161,49 @@
   .a-desenvolvimento{animation-name:desenvolvimento}
   .a-crucifixo{animation-name:crucifixo;transform-origin:0 0}
   .a-crucifixo-dir{animation-name:crucifixo-dir;transform-origin:0 0}
+  /* Monte seu treino + Registro do dia (modelo Gemini aprovado 19/12/2026) */
+  .monte-grade{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start;margin-top:14px}
+  @media(max-width:860px){.monte-grade{grid-template-columns:1fr}}
+  .busca{width:100%;padding:11px 14px;border:1px solid var(--linha);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)}
+  .ex-mini{display:flex;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:16px;background:#fff;padding:10px 12px;margin-top:10px}
+  .ex-mini .thumb{width:96px;height:64px;flex:0 0 96px;border-radius:10px;overflow:hidden;background:#fbf6ea;border:1px solid var(--linha)}
+  .ex-mini .thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .ex-mini .info{flex:1;min-width:0}
+  .ex-mini .nome{font-weight:700}
+  .ex-mini .grupo{font-size:13px;color:var(--suave)}
+  .botao-pequeno{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--tinta);white-space:nowrap}
+  .botao-pequeno:hover{border-color:var(--terracota);color:var(--terracota)}
+  .montado{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px}
+  .montado-nome{width:100%;font:inherit;font-size:18px;font-weight:700;border:none;border-bottom:1px dashed var(--linha);background:transparent;padding:2px 0 6px;color:var(--tinta)}
+  .selo-duracao{display:inline-block;background:var(--terracota-suave);color:var(--terracota);font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;margin:8px 0 4px}
+  .montado-item{border:1px solid var(--linha);border-radius:14px;background:var(--cartao);padding:12px 14px;margin-top:10px}
+  .montado-item .linha1{display:flex;align-items:center;gap:8px}
+  .montado-item .alca{color:var(--suave);letter-spacing:2px}
+  .montado-item .nome{font-weight:700;flex:1}
+  .montado-item .linha2{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .montado-item input{width:58px;padding:7px 8px;border:1px solid var(--linha);border-radius:9px;font:inherit;text-align:center;background:#fff}
+  .montado-item input.reps{width:76px}
+  .icone-botao{background:none;border:none;font:inherit;cursor:pointer;color:var(--suave);padding:4px 6px;font-size:16px}
+  .icone-botao:hover{color:var(--terracota)}
+  .botao-grande{width:100%;padding:13px;font-size:16px;margin-top:16px}
+  .salvo-linha{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--linha);flex-wrap:wrap}
+  .salvo-linha .nome{font-weight:700;flex:1}
+  .registro-grade{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start;margin-top:8px}
+  @media(max-width:860px){.registro-grade{grid-template-columns:1fr}}
+  .campo{width:100%;padding:11px 14px;border:1px solid var(--linha);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)}
+  textarea.campo{min-height:88px;resize:vertical}
+  .campo-peso{font-size:22px;font-weight:700;max-width:220px}
+  .selo-media{display:inline-block;background:var(--oliva-escuro);color:#fff;font-size:13px;font-weight:700;padding:5px 13px;border-radius:999px;margin-top:6px}
+  .dois-campos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:640px){.dois-campos{grid-template-columns:1fr}}
+  .mini-cartao{border:1px solid var(--linha);border-radius:14px;background:#fff;padding:14px 16px}
+  .mini-cartao .rotulo{font-size:13px;color:var(--suave)}
+  .mini-cartao .valor{font-size:22px;font-weight:700;margin:2px 0}
+  .historico-lista{margin-top:10px}
+  .historico-linha{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--linha);font-size:14px;flex-wrap:wrap}
+  .historico-linha .flex{flex:1}
+  .meta-ok{color:var(--oliva-escuro);font-weight:600;font-size:13px}
+  .vazio{background:#fbf6ea;border:1px dashed var(--linha);border-radius:14px;padding:16px;color:var(--suave);margin-top:10px}
 </style>
 </head>
 <body>
@@ -225,7 +268,56 @@
      erro:"Mover o cotovelo para frente no topo do movimento."},
     {id:"triceps-testa",video:"videos/triceps-testa.mp4",nome:"Tríceps testa (barra W ou halteres)",grupo:"Braços",musculo:"Tríceps",series:3,reps:"10–12",descanso:60,padrao:"triceps",
      passos:["Deitado, braços para cima, cotovelos apontando para o teto.","Dobre só o cotovelo, descendo o peso em direção à testa.","Pare antes de tocar.","Estique de volta apertando o tríceps."],
-     erro:"Abrir os cotovelos para os lados ou mover o ombro junto."}
+     erro:"Abrir os cotovelos para os lados ou mover o ombro junto."},
+    {id:"supino-inclinado",video:"videos/supino-inclinado.mp4",nome:"Supino inclinado com halteres",grupo:"Peito",musculo:"Parte superior do peitoral e ombros",series:4,reps:"8–12",descanso:90,padrao:"empurrar",
+     passos:["Banco inclinado a cerca de 30°, halteres na altura do peito.","Pés firmes no chão e costas coladas no banco.","Empurre para cima juntando os halteres no topo, sem bater um no outro.","Desça devagar até sentir o peito alongar."],
+     erro:"Inclinar demais o banco e transformar em exercício de ombro. Cerca de 30° já basta."},
+    {id:"flexao-braco",video:"videos/flexao-braco.mp4",nome:"Flexão de braço",grupo:"Peito",musculo:"Peitoral, tríceps e core",series:3,reps:"10–20",descanso:60,padrao:"empurrar",
+     passos:["Mãos um pouco mais abertas que os ombros, corpo reto da cabeça aos calcanhares.","Desça dobrando os cotovelos até o peito quase tocar o chão.","Empurre o chão até quase esticar os braços.","Mantenha o abdômen firme o tempo todo."],
+     erro:"Deixar o quadril cair ou empinar. Se ficar difícil, apoie os joelhos e mantenha a linha reta."},
+    {id:"barra-fixa-assistida",video:"videos/barra-fixa-assistida.mp4",nome:"Barra fixa assistida",grupo:"Costas",musculo:"Dorsal (costas) e bíceps",series:4,reps:"6–10",descanso:120,padrao:"puxar",
+     passos:["Ajuste a ajuda para conseguir subir com controle.","Pegada um pouco mais aberta que os ombros, peito para cima.","Suba até o queixo passar a barra, cotovelos para baixo.","Desça devagar até quase esticar os braços."],
+     erro:"Usar impulso das pernas ou descer de uma vez, sem controlar a volta."},
+    {id:"remada-unilateral",video:"videos/remada-unilateral.mp4",nome:"Remada unilateral com haltere",grupo:"Costas",musculo:"Dorsal e meio das costas",series:3,reps:"10–12",descanso:60,padrao:"puxar",
+     passos:["Um joelho e a mão do mesmo lado apoiados no banco, costas retas.","Puxe o haltere em direção à cintura, cotovelo rente ao corpo.","Aperte as costas no topo por 1 segundo.","Desça devagar até alongar. Troque de lado."],
+     erro:"Girar o tronco para levantar o peso. O movimento é só do braço e das costas."},
+    {id:"pullover-polia",video:"videos/pullover-polia.mp4",nome:"Pullover na polia alta",grupo:"Costas",musculo:"Dorsal (costas)",series:3,reps:"12–15",descanso:60,padrao:"puxar",
+     passos:["De frente para a polia alta, segure a corda com os braços esticados à frente.","Tronco levemente inclinado, cotovelos quase retos e fixos.","Traga a corda em arco até encostar nas coxas.","Volte devagar até alongar as costas."],
+     erro:"Dobrar os cotovelos e transformar em tríceps. O arco é feito pelo ombro."},
+    {id:"stiff",video:"videos/stiff.mp4",nome:"Stiff com halteres",grupo:"Pernas",musculo:"Atrás da coxa e glúteos",series:4,reps:"8–12",descanso:90,padrao:"agachar",
+     passos:["Halteres à frente das coxas, pés na largura do quadril.","Empurre o quadril para trás, halteres descendo rente às pernas.","Desça até sentir alongar atrás da coxa, costas sempre retas.","Volte apertando os glúteos até ficar em pé."],
+     erro:"Arredondar as costas ou dobrar demais os joelhos. Quem dobra é o quadril."},
+    {id:"afundo",video:"videos/afundo.mp4",nome:"Afundo com halteres",grupo:"Pernas",musculo:"Coxas e glúteos",series:3,reps:"10–12 cada perna",descanso:90,padrao:"agachar",
+     passos:["Dê um passo à frente, halteres ao lado do corpo.","Desça reto até o joelho de trás quase tocar o chão.","Joelho da frente alinhado com a ponta do pé.","Empurre o chão com a perna da frente para voltar."],
+     erro:"Dar um passo curto demais e deixar o joelho da frente cair para dentro."},
+    {id:"cadeira-abdutora",video:"videos/cadeira-abdutora.mp4",nome:"Cadeira abdutora",grupo:"Pernas",musculo:"Lateral do quadril (glúteo médio)",series:3,reps:"12–20",descanso:60,padrao:"estender",
+     passos:["Sentado, costas coladas e pés apoiados.","Abra as pernas contra a resistência o máximo que conseguir.","Segure 1 segundo com as pernas abertas.","Feche devagar, sem deixar o peso bater."],
+     erro:"Usar impulso e balançar o tronco. Abra com controle, mesmo com menos peso."},
+    {id:"cadeira-adutora",video:"videos/cadeira-adutora.mp4",nome:"Cadeira adutora",grupo:"Pernas",musculo:"Parte interna da coxa (adutores)",series:3,reps:"12–20",descanso:60,padrao:"estender",
+     passos:["Sentado, costas coladas e pernas abertas no aparelho.","Feche as pernas apertando a parte interna da coxa.","Segure 1 segundo com as pernas juntas.","Abra devagar até alongar, sem soltar de uma vez."],
+     erro:"Abrir demais no começo e forçar a virilha. Amplitude confortável, sem dor."},
+    {id:"remada-alta",video:"videos/remada-alta.mp4",nome:"Remada alta com halteres",grupo:"Ombros",musculo:"Ombros e trapézio",series:3,reps:"10–15",descanso:60,padrao:"lateral",
+     passos:["Halteres à frente das coxas, palmas voltadas para o corpo.","Puxe os halteres rente ao corpo até a altura do peito.","Cotovelos sempre acima das mãos, como quem fecha um zíper.","Desça devagar até os braços esticarem."],
+     erro:"Subir os halteres acima do peito e forçar o ombro. Pare na altura do peito."},
+    {id:"crucifixo-inverso",video:"videos/crucifixo-inverso.mp4",nome:"Crucifixo inverso (peck deck)",grupo:"Ombros",musculo:"Parte de trás do ombro",series:3,reps:"12–15",descanso:60,padrao:"crucifixo",
+     passos:["Sente de frente para o aparelho, peito colado no apoio.","Segure as alças com os cotovelos levemente dobrados e fixos.","Abra os braços para trás apertando atrás dos ombros.","Volte devagar até alongar."],
+     erro:"Dobrar e esticar o cotovelo ou usar peso demais e balançar o tronco."},
+    {id:"rosca-concentrada",video:"videos/rosca-concentrada.mp4",nome:"Rosca concentrada",grupo:"Braços",musculo:"Bíceps",series:3,reps:"10–12 cada braço",descanso:60,padrao:"rosca",
+     passos:["Sentado, cotovelo apoiado na parte interna da coxa.","Suba o haltere devagar, sem mover o cotovelo do apoio.","Aperte o bíceps no topo por 1 segundo.","Desça devagar até quase esticar. Troque de braço."],
+     erro:"Ajudar com o ombro ou balançar o corpo. Isolado é o nome do jogo aqui."},
+    {id:"rosca-scott",video:"videos/rosca-scott.mp4",nome:"Rosca Scott",grupo:"Braços",musculo:"Bíceps",series:3,reps:"10–12",descanso:60,padrao:"rosca",
+     passos:["Braços apoiados no suporte inclinado, axilas encostadas na borda.","Suba o peso sem tirar o cotovelo do apoio.","Aperte o bíceps no topo.","Desça devagar até quase esticar, sem relaxar no final."],
+     erro:"Descer de uma vez e esticar o cotovelo com peso — risco para o tendão. Controle sempre."},
+    {id:"triceps-frances",video:"videos/triceps-frances.mp4",nome:"Tríceps francês com haltere",grupo:"Braços",musculo:"Tríceps",series:3,reps:"10–12",descanso:60,padrao:"triceps",
+     passos:["Segure um haltere com as duas mãos acima da cabeça.","Cotovelos apontando para frente, perto das orelhas.","Desça o haltere atrás da nuca dobrando só os cotovelos.","Estique de volta apertando o tríceps."],
+     erro:"Abrir os cotovelos para os lados ou arquear a lombar. Abdômen firme."},
+    {id:"mergulho-banco",video:"videos/mergulho-banco.mp4",nome:"Mergulho no banco",grupo:"Braços",musculo:"Tríceps e peitoral",series:3,reps:"10–15",descanso:60,padrao:"triceps",
+     passos:["Mãos na borda do banco atrás do corpo, dedos para frente.","Pernas esticadas à frente (dobre os joelhos para facilitar).","Desça dobrando os cotovelos até o braço ficar paralelo ao chão.","Empurre o banco até quase esticar os braços."],
+     erro:"Descer demais e forçar o ombro. Pare quando o braço estiver paralelo ao chão."},
+    {id:"prancha",video:"videos/prancha.mp4",nome:"Prancha",grupo:"Core",musculo:"Abdômen e core",series:3,reps:"30–45s",descanso:60,padrao:"agachar",
+     passos:["Antebraços no chão, cotovelos abaixo dos ombros.","Corpo reto da cabeça aos calcanhares, como uma tábua.","Aperte o abdômen e os glúteos, respirando com calma.","Segure o tempo da série sem deixar o quadril cair."],
+     erro:"Empinar o quadril ou deixar a lombar afundar. Se tremer muito, encurte o tempo."}
+
   ];
   var DIVISOES=[
     {letra:"A",nome:"Peito e tríceps",dia:"Segunda",exercicios:["supino-maquina","crucifixo","triceps-polia","triceps-testa"]},
@@ -424,6 +516,296 @@
       +'</tbody></table></div>';
   }
 
+
+  /* ---------- utilidades de registro local ---------- */
+  function lerJSON(chave,padrao){try{var v=JSON.parse(localStorage.getItem(chave)||"null");return v==null?padrao:v;}catch(e){return padrao;}}
+  function salvarJSON(chave,valor){try{localStorage.setItem(chave,JSON.stringify(valor));}catch(e){}}
+  function hojeISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function dataBR(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+  function diasAtrasISO(n){var d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+  /* ---------- Monte seu treino ---------- */
+  var GRUPOS=["Todos","Peito","Costas","Pernas","Ombros","Braços","Core"];
+  var monte={nome:"Meu treino",itens:[],filtro:"Todos",busca:""};
+  function monteHTML(){
+    return '<div class="cartao"><div class="breadcrumb">Massa Muscular / Meu treino</div>'
+      +'<h2 style="font-size:30px">Monte seu treino</h2>'
+      +'<p class="sub">Personalize sua rotina de exercícios: escolha na biblioteca, ajuste séries e repetições, salve e treine no modo guiado.</p>'
+      +'<div class="monte-grade"><div><h3>Biblioteca de exercícios</h3>'
+      +'<input class="busca" id="monte-busca" type="search" placeholder="Buscar exercício..." aria-label="Buscar exercício">'
+      +'<div class="filtros" id="monte-filtros">'+GRUPOS.map(function(g,i){return '<button class="filtro'+(i===0?" ativo":"")+'" data-monte-filtro="'+g+'">'+g+'</button>';}).join("")+'</div>'
+      +'<div id="monte-lista"></div></div>'
+      +'<div class="montado"><input class="montado-nome" id="monte-nome" value="Meu treino" aria-label="Nome do treino">'
+      +'<div><span class="selo-duracao" id="monte-duracao">Duração estimada: 0 min</span></div>'
+      +'<div id="monte-itens"></div>'
+      +'<button class="botao botao-grande" id="monte-salvar">Salvar treino</button>'
+      +'<button class="botao secundario botao-grande" id="monte-iniciar" style="margin-top:10px">Iniciar treino guiado</button>'
+      +'<p class="sub" id="monte-feedback" style="font-size:14px;margin-top:10px"></p>'
+      +'<h3 style="margin-top:18px">Meus treinos salvos</h3><div id="monte-salvos"></div>'
+      +'<p class="sub" style="font-size:13px;margin-top:10px">Guardado só neste navegador/aparelho.</p>'
+      +'</div></div></div>';
+  }
+  function duracaoEstimada(itens){
+    var seg=0;
+    itens.forEach(function(it){var ex=exPorId(it.exercicioId);seg+=it.series*(45+(ex?ex.descanso:60));});
+    return Math.round(seg/60);
+  }
+  function renderMonteLista(){
+    var lista=EXERCICIOS.filter(function(ex){
+      if(monte.filtro!=="Todos"&&ex.grupo!==monte.filtro)return false;
+      if(monte.busca&&ex.nome.toLowerCase().indexOf(monte.busca.toLowerCase())<0)return false;
+      return true;
+    });
+    document.getElementById("monte-lista").innerHTML=lista.length?lista.map(function(ex){
+      return '<div class="ex-mini"><div class="thumb">'+(ex.video?'<video src="'+ex.video+'" muted loop playsinline preload="metadata"></video>':demoSVG(ex.padrao))+'</div>'
+        +'<div class="info"><div class="nome">'+esc(ex.nome)+'</div><div class="grupo">'+esc(ex.grupo)+' · '+esc(ex.musculo)+'</div></div>'
+        +'<button class="botao-pequeno" data-monte-add="'+ex.id+'">+ Adicionar</button></div>';
+    }).join(""):'<div class="vazio">Nenhum exercício encontrado com esse filtro.</div>';
+    document.querySelectorAll("[data-monte-add]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var ex=exPorId(b.getAttribute("data-monte-add"));
+        monte.itens.push({exercicioId:ex.id,series:ex.series,reps:String(ex.reps)});
+        renderMonteItens();
+        document.getElementById("monte-feedback").textContent=ex.nome+" adicionado ao treino.";
+      });
+    });
+  }
+  function renderMonteItens(){
+    var alvo=document.getElementById("monte-itens");
+    document.getElementById("monte-duracao").textContent="Duração estimada: "+duracaoEstimada(monte.itens)+" min";
+    if(!monte.itens.length){
+      alvo.innerHTML='<div class="vazio">Nenhum exercício ainda — toque em "+ Adicionar" na biblioteca para montar seu treino.</div>';
+      return;
+    }
+    alvo.innerHTML=monte.itens.map(function(it,i){
+      var ex=exPorId(it.exercicioId);
+      return '<div class="montado-item"><div class="linha1"><span class="alca">⠿</span>'
+        +'<span class="nome">'+(i+1)+'. '+esc(ex?ex.nome:it.exercicioId)+'</span>'
+        +'<button class="icone-botao" data-monte-sobe="'+i+'" aria-label="Mover para cima">↑</button>'
+        +'<button class="icone-botao" data-monte-desce="'+i+'" aria-label="Mover para baixo">↓</button>'
+        +'<button class="icone-botao" data-monte-remove="'+i+'" aria-label="Remover">✕</button></div>'
+        +'<div class="linha2"><input type="number" min="1" max="10" value="'+it.series+'" data-monte-series="'+i+'" aria-label="Séries"> séries × '
+        +'<input class="reps" type="text" value="'+esc(it.reps)+'" data-monte-reps="'+i+'" aria-label="Repetições"> rep</div></div>';
+    }).join("");
+    alvo.querySelectorAll("[data-monte-remove]").forEach(function(b){b.addEventListener("click",function(){monte.itens.splice(+b.getAttribute("data-monte-remove"),1);renderMonteItens();});});
+    alvo.querySelectorAll("[data-monte-sobe]").forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-monte-sobe");if(i>0){var t=monte.itens[i-1];monte.itens[i-1]=monte.itens[i];monte.itens[i]=t;renderMonteItens();}});});
+    alvo.querySelectorAll("[data-monte-desce]").forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-monte-desce");if(i<monte.itens.length-1){var t=monte.itens[i+1];monte.itens[i+1]=monte.itens[i];monte.itens[i]=t;renderMonteItens();}});});
+    alvo.querySelectorAll("[data-monte-series]").forEach(function(inp){inp.addEventListener("change",function(){var v=parseInt(inp.value,10);monte.itens[+inp.getAttribute("data-monte-series")].series=isNaN(v)||v<1?1:v;document.getElementById("monte-duracao").textContent="Duração estimada: "+duracaoEstimada(monte.itens)+" min";});});
+    alvo.querySelectorAll("[data-monte-reps]").forEach(function(inp){inp.addEventListener("change",function(){monte.itens[+inp.getAttribute("data-monte-reps")].reps=inp.value;});});
+  }
+  function renderMonteSalvos(){
+    var salvos=lerJSON("painel-meus-treinos",[]);
+    var alvo=document.getElementById("monte-salvos");
+    if(!salvos.length){alvo.innerHTML='<p class="sub" style="font-size:14px">Nenhum treino salvo ainda neste aparelho.</p>';return;}
+    alvo.innerHTML=salvos.map(function(t,i){
+      return '<div class="salvo-linha"><span class="nome">'+esc(t.nome)+'</span>'
+        +'<span class="sub" style="font-size:13px">'+t.itens.length+' exercícios · ~'+duracaoEstimada(t.itens)+' min</span>'
+        +'<button class="botao-pequeno" data-monte-abrir="'+i+'">Abrir</button>'
+        +'<button class="icone-botao" data-monte-excluir="'+i+'" aria-label="Excluir treino">✕</button></div>';
+    }).join("");
+    alvo.querySelectorAll("[data-monte-abrir]").forEach(function(b){b.addEventListener("click",function(){
+      var t=lerJSON("painel-meus-treinos",[])[+b.getAttribute("data-monte-abrir")];
+      if(!t)return;
+      monte.nome=t.nome;monte.itens=JSON.parse(JSON.stringify(t.itens));
+      document.getElementById("monte-nome").value=t.nome;
+      renderMonteItens();
+      document.getElementById("monte-feedback").textContent='Treino "'+t.nome+'" aberto para editar ou iniciar.';
+    });});
+    alvo.querySelectorAll("[data-monte-excluir]").forEach(function(b){b.addEventListener("click",function(){
+      var salvos2=lerJSON("painel-meus-treinos",[]);
+      salvos2.splice(+b.getAttribute("data-monte-excluir"),1);
+      salvarJSON("painel-meus-treinos",salvos2);
+      renderMonteSalvos();
+    });});
+  }
+  function ligarMonte(){
+    renderMonteLista();renderMonteItens();renderMonteSalvos();
+    document.getElementById("monte-busca").addEventListener("input",function(){monte.busca=this.value;renderMonteLista();});
+    document.querySelectorAll("[data-monte-filtro]").forEach(function(f){
+      f.addEventListener("click",function(){
+        document.querySelectorAll("[data-monte-filtro]").forEach(function(x){x.classList.remove("ativo");});
+        f.classList.add("ativo");monte.filtro=f.getAttribute("data-monte-filtro");renderMonteLista();
+      });
+    });
+    document.getElementById("monte-nome").addEventListener("change",function(){monte.nome=this.value.trim()||"Meu treino";});
+    document.getElementById("monte-salvar").addEventListener("click",function(){
+      monte.nome=document.getElementById("monte-nome").value.trim()||"Meu treino";
+      if(!monte.itens.length){document.getElementById("monte-feedback").textContent="Adicione pelo menos um exercício antes de salvar.";return;}
+      var salvos=lerJSON("painel-meus-treinos",[]);
+      var existente=-1;
+      salvos.forEach(function(t,i){if(t.nome===monte.nome)existente=i;});
+      var registro={nome:monte.nome,itens:JSON.parse(JSON.stringify(monte.itens))};
+      if(existente>=0)salvos[existente]=registro;else salvos.push(registro);
+      salvarJSON("painel-meus-treinos",salvos);
+      renderMonteSalvos();
+      document.getElementById("monte-feedback").textContent='Treino "'+monte.nome+'" salvo neste aparelho.';
+    });
+    document.getElementById("monte-iniciar").addEventListener("click",function(){
+      monte.nome=document.getElementById("monte-nome").value.trim()||"Meu treino";
+      if(!monte.itens.length){document.getElementById("monte-feedback").textContent="Adicione pelo menos um exercício para iniciar.";return;}
+      var itens=monte.itens.map(function(it){return {ex:exPorId(it.exercicioId),series:it.series,reps:it.reps};}).filter(function(it){return it.ex;});
+      var alvo=document.getElementById("modo-treino");
+      alvo.innerHTML=modoTreinoHTML(monte.nome,itens);
+      ligarModoTreino(alvo,monte.nome,itens);
+      alvo.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  }
+
+  /* ---------- Registro do dia (peso + alimentação) ---------- */
+  function registroHTML(){
+    return '<div class="cartao"><div class="breadcrumb">Massa Muscular / Diário</div>'
+      +'<h2 style="font-size:30px">Registro do dia</h2>'
+      +'<p class="sub">Acompanhamento diário de peso e nutrição</p>'
+      +'<div class="registro-grade"><div>'
+      +'<label for="peso-hoje" style="font-weight:600">Peso de hoje (kg)</label>'
+      +'<div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap">'
+      +'<input class="campo campo-peso" id="peso-hoje" type="number" min="30" max="250" step="0.1" inputmode="decimal" placeholder="Ex.: 71,2">'
+      +'<button class="botao" id="peso-salvar">Salvar peso</button></div>'
+      +'<p class="sub" id="peso-feedback" style="font-size:14px;margin-top:8px"></p>'
+      +'<div id="peso-historico" class="historico-lista"></div></div>'
+      +'<div><h3>Evolução das últimas semanas</h3><div id="peso-grafico"></div><div id="peso-media"></div></div>'
+      +'</div></div>'
+      +'<div class="cartao"><h2>Alimentação de hoje (opcional)</h2>'
+      +'<textarea class="campo" id="alim-texto" placeholder="Anote o que consumiu hoje: café da manhã, almoço, lanches, jantar..."></textarea>'
+      +'<div class="dois-campos">'
+      +'<div class="mini-cartao"><div class="rotulo">Proteína consumida (g)</div>'
+      +'<input class="campo" id="alim-proteina" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 145" style="margin-top:6px">'
+      +'<div id="proteina-barra"></div></div>'
+      +'<div class="mini-cartao"><div class="rotulo">Calorias estimadas (kcal)</div>'
+      +'<input class="campo" id="alim-calorias" type="number" min="0" step="10" inputmode="numeric" placeholder="Ex.: 2600" style="margin-top:6px">'
+      +'<div class="rotulo" style="margin-top:10px">Meta de proteína (g/dia) '
+      +'<input id="proteina-meta" type="number" min="50" max="300" step="5" style="width:70px;padding:5px 8px;border:1px solid var(--linha);border-radius:8px;font:inherit" aria-label="Meta de proteína em gramas"></div></div>'
+      +'</div>'
+      +'<div class="controles"><button class="botao" id="alim-salvar">Salvar alimentação</button>'
+      +'<span class="sub" id="alim-feedback" style="font-size:14px"></span></div>'
+      +'<h3 style="margin-top:14px">Histórico de consumo</h3><div id="alim-historico" class="historico-lista"></div>'
+      +'<p class="sub" style="font-size:13px;margin-top:12px">Peso e alimentação ficam guardados só neste navegador/aparelho. Na análise de sábado, me conte os números da semana para eu cruzar com o Google Health.</p>'
+      +'</div>';
+  }
+  function graficoPeso(registros){
+    var dados=registros.slice(-30);
+    if(dados.length<2)return '<div class="vazio">Nenhum registro ainda — lance seu peso de hoje. Com dois ou mais registros, o gráfico de evolução aparece aqui.</div>';
+    var valores=dados.map(function(r){return r.kg;});
+    var min=Math.min.apply(null,valores),max=Math.max.apply(null,valores);
+    var margem=Math.max(0.5,(max-min)*0.25);min-=margem;max+=margem;
+    var W=340,H=130,PAD=14;
+    var pontos=dados.map(function(r,i){
+      var x=PAD+i*(W-2*PAD)/(dados.length-1);
+      var y=H-PAD-((r.kg-min)/(max-min))*(H-2*PAD);
+      return [x,y];
+    });
+    var linha=pontos.map(function(p,i){return (i===0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");
+    var area=linha+" L"+pontos[pontos.length-1][0].toFixed(1)+" "+(H-4)+" L"+pontos[0][0].toFixed(1)+" "+(H-4)+" Z";
+    var circulos=pontos.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" fill="#c0562f"/>';}).join("");
+    return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Gráfico de evolução do peso">'
+      +'<path d="'+area+'" fill="#f6e3d8" opacity="0.65"/>'
+      +'<path d="'+linha+'" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round"/>'+circulos+'</svg>'
+      +'<div class="sub" style="font-size:13px;display:flex;justify-content:space-between"><span>'+dataBR(dados[0].data)+'</span><span>'+dataBR(dados[dados.length-1].data)+'</span></div>';
+  }
+  function mediaPeriodo(registros,deISO,ateISO){
+    var sel=registros.filter(function(r){return r.data>=deISO&&r.data<=ateISO;});
+    if(!sel.length)return null;
+    return sel.reduce(function(s,r){return s+r.kg;},0)/sel.length;
+  }
+  function renderPeso(){
+    var registros=lerJSON("painel-peso",[]).slice().sort(function(a,b){return a.data<b.data?-1:1;});
+    document.getElementById("peso-grafico").innerHTML=graficoPeso(registros);
+    var media7=mediaPeriodo(registros,diasAtrasISO(6),hojeISO());
+    var mediaAnterior=mediaPeriodo(registros,diasAtrasISO(13),diasAtrasISO(7));
+    var mediaHTML="";
+    if(media7!=null){
+      mediaHTML='<span class="selo-media">Média semanal: '+fmt(media7,1)+' kg'
+        +(mediaAnterior!=null?' ('+sinal(media7-mediaAnterior,1)+' kg)':'')+'</span>';
+    }
+    document.getElementById("peso-media").innerHTML=mediaHTML;
+    var recentes=registros.slice(-7).reverse();
+    document.getElementById("peso-historico").innerHTML=recentes.length
+      ?'<h3 style="margin-top:14px">Registros recentes</h3>'+recentes.map(function(r){
+        return '<div class="historico-linha"><span class="flex">'+dataBR(r.data)+'</span><strong>'+fmt(r.kg,1)+' kg</strong>'
+          +'<button class="icone-botao" data-peso-excluir="'+r.data+'" aria-label="Excluir registro">✕</button></div>';
+      }).join("")
+      :'';
+    document.querySelectorAll("[data-peso-excluir]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var lista=lerJSON("painel-peso",[]).filter(function(r){return r.data!==b.getAttribute("data-peso-excluir");});
+        salvarJSON("painel-peso",lista);renderPeso();
+      });
+    });
+  }
+  function metaProteina(){var m=parseInt(localStorage.getItem("painel-meta-proteina")||"150",10);return isNaN(m)?150:m;}
+  function renderProteinaBarra(){
+    var meta=metaProteina();
+    var valor=parseFloat(document.getElementById("alim-proteina").value);
+    var alvo=document.getElementById("proteina-barra");
+    if(isNaN(valor)){alvo.innerHTML='<div class="rotulo" style="margin-top:8px">Meta: '+meta+' g/dia</div>';return;}
+    var pct=Math.min(100,Math.round(valor/meta*100));
+    alvo.innerHTML='<div class="valor" style="font-size:19px">'+Math.round(valor)+' g <span class="sub" style="font-size:14px">/ '+meta+' g · '+pct+'%</span></div>'
+      +'<div class="barra"><div style="width:'+pct+'%"></div></div>';
+  }
+  function renderAlimentacao(){
+    var lista=lerJSON("painel-alimentacao",[]).slice().sort(function(a,b){return a.data<b.data?-1:1;});
+    var meta=metaProteina();
+    var recentes=lista.slice(-7).reverse();
+    document.getElementById("alim-historico").innerHTML=recentes.length
+      ?recentes.map(function(r){
+        var partes=[];
+        if(r.proteinaG!=null)partes.push(Math.round(r.proteinaG)+"g proteína");
+        if(r.caloriasKcal!=null)partes.push(Math.round(r.caloriasKcal).toLocaleString("pt-BR")+" kcal");
+        return '<div class="historico-linha"><span class="flex">'+dataBR(r.data)+(partes.length?': '+partes.join(" · "):"")
+          +(r.texto?'<br><span class="sub" style="font-size:13px">'+esc(r.texto)+'</span>':'')+'</span>'
+          +(r.proteinaG!=null&&r.proteinaG>=meta?'<span class="meta-ok">✓ Meta atingida</span>':'')
+          +'<button class="icone-botao" data-alim-excluir="'+r.data+'" aria-label="Excluir registro">✕</button></div>';
+      }).join("")
+      :'<div class="vazio">Nenhum registro de alimentação ainda — só preencha nos dias em que quiser acompanhar.</div>';
+    document.querySelectorAll("[data-alim-excluir]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var nova=lerJSON("painel-alimentacao",[]).filter(function(r){return r.data!==b.getAttribute("data-alim-excluir");});
+        salvarJSON("painel-alimentacao",nova);renderAlimentacao();
+      });
+    });
+  }
+  function ligarRegistro(){
+    var hoje=hojeISO();
+    var pesos=lerJSON("painel-peso",[]);
+    var pesoHoje=pesos.filter(function(r){return r.data===hoje;})[0];
+    if(pesoHoje)document.getElementById("peso-hoje").value=pesoHoje.kg;
+    var alims=lerJSON("painel-alimentacao",[]);
+    var alimHoje=alims.filter(function(r){return r.data===hoje;})[0];
+    if(alimHoje){
+      document.getElementById("alim-texto").value=alimHoje.texto||"";
+      if(alimHoje.proteinaG!=null)document.getElementById("alim-proteina").value=alimHoje.proteinaG;
+      if(alimHoje.caloriasKcal!=null)document.getElementById("alim-calorias").value=alimHoje.caloriasKcal;
+    }
+    document.getElementById("proteina-meta").value=metaProteina();
+    renderPeso();renderAlimentacao();renderProteinaBarra();
+    document.getElementById("peso-salvar").addEventListener("click",function(){
+      var valor=parseFloat(String(document.getElementById("peso-hoje").value).replace(",","."));
+      if(isNaN(valor)||valor<30||valor>250){document.getElementById("peso-feedback").textContent="Digite um peso válido em kg (ex.: 71,2).";return;}
+      var lista=lerJSON("painel-peso",[]).filter(function(r){return r.data!==hojeISO();});
+      lista.push({data:hojeISO(),kg:Math.round(valor*10)/10});
+      salvarJSON("painel-peso",lista);
+      renderPeso();
+      document.getElementById("peso-feedback").textContent="Peso de hoje salvo: "+fmt(valor,1)+" kg.";
+    });
+    document.getElementById("alim-proteina").addEventListener("input",renderProteinaBarra);
+    document.getElementById("proteina-meta").addEventListener("change",function(){
+      var m=parseInt(this.value,10);
+      if(!isNaN(m)&&m>=50&&m<=300){try{localStorage.setItem("painel-meta-proteina",String(m));}catch(e){}}
+      this.value=metaProteina();renderProteinaBarra();renderAlimentacao();
+    });
+    document.getElementById("alim-salvar").addEventListener("click",function(){
+      var texto=document.getElementById("alim-texto").value.trim();
+      var proteina=parseFloat(document.getElementById("alim-proteina").value);
+      var calorias=parseFloat(document.getElementById("alim-calorias").value);
+      if(!texto&&isNaN(proteina)&&isNaN(calorias)){document.getElementById("alim-feedback").textContent="Anote algo antes de salvar — texto, proteína ou calorias.";return;}
+      var lista=lerJSON("painel-alimentacao",[]).filter(function(r){return r.data!==hojeISO();});
+      lista.push({data:hojeISO(),texto:texto,proteinaG:isNaN(proteina)?null:proteina,caloriasKcal:isNaN(calorias)?null:calorias});
+      salvarJSON("painel-alimentacao",lista);
+      renderAlimentacao();renderProteinaBarra();
+      document.getElementById("alim-feedback").textContent="Alimentação de hoje salva neste aparelho.";
+    });
+  }
+
   /* ---------- treino ---------- */
   function exercicioCard(ex){
     return '<button class="exercicio" data-exercicio="'+ex.id+'"><div class="musculo">'+esc(ex.grupo)+' · '+esc(ex.musculo)+'</div>'
@@ -431,10 +813,11 @@
       +'<div class="sub" style="font-size:13px">'+ex.series+' séries de '+esc(ex.reps)+' · descanso '+ex.descanso+'s · toque para ver como fazer</div></button>';
   }
   function treinoHTML(){
-    var grupos=["Todos","Peito","Costas","Pernas","Ombros","Braços"];
+    var grupos=["Todos","Peito","Costas","Pernas","Ombros","Braços","Core"];
     return '<div class="cartao aviso"><h2>Área de treinos</h2>'
       +'<p style="margin:6px 0"><strong>Agora é repouso:</strong> '+esc(P.statusDetail)+' Esta área fica pronta para você começar assim que tiver a liberação médica — nada de antecipar.</p>'
       +'<p class="sub">Divisão sugerida de 4 dias, montada a partir da sua bioimpedância: braços um pouco atrás do resto e lado esquerdo menor, por isso há trabalho unilateral extra para ele. Ajustamos cargas e exercícios conforme sua academia e sua resposta.</p></div>'
+      +monteHTML()
       +'<div class="cartao"><h2>Sua semana de treino</h2><p class="sub">Toque numa divisão para abrir o modo treino guiado.</p>'
       +'<div class="divisoes">'+DIVISOES.map(function(d){
         return '<button class="divisao" data-divisao="'+d.letra+'"><span class="letra">'+d.letra+'</span> <strong>'+esc(d.nome)+'</strong>'
@@ -464,15 +847,15 @@
       +lista.slice().reverse().map(function(t){return '<tr><td>'+esc(t.data)+'</td><td>'+esc(t.titulo)+'</td><td>'+esc(t.detalhe)+'</td></tr>';}).join("")
       +'</tbody></table><p class="sub" style="font-size:13px">Guardado só neste navegador/aparelho.</p>';
   }
-  function modoTreinoHTML(d){
-    var cargas={};try{cargas=JSON.parse(localStorage.getItem("painel-cargas")||"{}");}catch(e){}
-    return '<div class="cartao" style="margin-top:16px"><h3>Treino '+d.letra+' — '+esc(d.nome)+'</h3>'
+  function modoTreinoHTML(titulo,itens){
+    var cargas=lerJSON("painel-cargas",{});
+    return '<div class="cartao" style="margin-top:16px"><h3>'+esc(titulo)+'</h3>'
       +'<p class="sub">Marque cada série feita, anote a carga e use o cronômetro de descanso. Sem pressa: técnica primeiro, peso depois.</p>'
-      +d.exercicios.map(function(id){
-        var ex=exPorId(id),linhas="";
-        for(var s=1;s<=ex.series;s++){
+      +itens.map(function(it){
+        var ex=it.ex,linhas="";
+        for(var s=1;s<=it.series;s++){
           linhas+='<div class="serie-linha"><label><input type="checkbox" data-serie="'+ex.id+'-'+s+'"> Série '+s+'</label>'
-            +'<span class="sub">'+esc(ex.reps)+' reps</span>'
+            +'<span class="sub">'+esc(it.reps)+' reps</span>'
             +'<label class="sub" style="font-size:13px">Carga <input type="number" min="0" step="0.5" data-carga="'+ex.id+'" value="'+(cargas[ex.id]!=null?cargas[ex.id]:"")+'" placeholder="kg"> kg</label>'
             +'<button class="botao secundario" data-descanso="'+ex.descanso+'">Descanso '+ex.descanso+'s</button></div>';
         }
@@ -480,12 +863,34 @@
           +'<div class="demo" style="min-height:130px">'+demoHTML(ex)+'</div>'+linhas+'</div>';
       }).join("")
       +'<div class="timer" id="timer" aria-live="polite"></div>'
-      +'<div class="controles"><button class="botao" id="concluir-treino" data-letra="'+d.letra+'" data-nome="'+esc(d.nome)+'">Concluir treino e registrar</button></div>'
+      +'<div class="controles"><button class="botao" id="concluir-treino">Concluir treino e registrar</button></div>'
       +'<p class="sub" id="treino-feedback" style="font-size:14px"></p></div>';
+  }
+  function ligarModoTreino(alvo,titulo,itens){
+    alvo.querySelectorAll("[data-descanso]").forEach(function(b){
+      b.addEventListener("click",function(){iniciarDescanso(parseInt(b.getAttribute("data-descanso"),10));});
+    });
+    document.getElementById("concluir-treino").addEventListener("click",function(){
+      var cargas=lerJSON("painel-cargas",{});
+      alvo.querySelectorAll("[data-carga]").forEach(function(inp){
+        if(inp.value){cargas[inp.getAttribute("data-carga")]=inp.value;}
+      });
+      var detalhe=itens.map(function(it){
+        var feitas=0;
+        alvo.querySelectorAll('[data-serie^="'+it.ex.id+'-"]').forEach(function(c){if(c.checked)feitas++;});
+        return it.ex.nome+": "+feitas+"/"+it.series+" séries"+(cargas[it.ex.id]?" · "+cargas[it.ex.id]+" kg":"");
+      });
+      salvarJSON("painel-cargas",cargas);
+      var lista=lerJSON("painel-treinos",[]);
+      lista.push({data:new Date().toLocaleDateString("pt-BR"),titulo:titulo,detalhe:detalhe.join(" · ")});
+      salvarJSON("painel-treinos",lista);
+      document.getElementById("historico-treinos").innerHTML=historicoTreinosHTML();
+      document.getElementById("treino-feedback").textContent="Treino registrado neste aparelho. Na coleta de sábado eu cruzo com o Google Health. Bom descanso, proteína e sono — é aí que o músculo cresce.";
+    });
   }
 
   /* ---------- montagem ---------- */
-  var abas=[["visao","Visão geral"],["corpo","Corpo"],["sono","Sono"],["treino","Treino"],["recuperacao","Recuperação"]];
+  var abas=[["visao","Visão geral"],["corpo","Corpo"],["sono","Sono"],["treino","Treino"],["registro","Registro"],["recuperacao","Recuperação"]];
   document.getElementById("app").innerHTML=
     '<div class="breadcrumb">Massa Muscular — painel semanal / Google Health + bioimpedâncias</div>'
     +'<div class="topo"><div><h1>Massa Muscular — painel semanal</h1>'
@@ -514,6 +919,8 @@
 
     +'<section data-secao="treino" class="oculto">'+treinoHTML()+'</section>'
 
+    +'<section data-secao="registro" class="oculto">'+registroHTML()+'</section>'
+
     +'<section data-secao="recuperacao" class="oculto"><div class="cartao"><h2>Sinais vitais</h2>'+vitaisHTML()+'</div>'
     +'<div class="cartao"><h2>'+esc(P.semana.titulo)+'</h2>'+P.semana.itens.map(function(i){return '<p><strong>'+esc(i.rotulo)+':</strong> '+esc(i.valor)+'<br><span class="sub">'+esc(i.nota)+'</span></p>';}).join("")+'</div>'
     +historicoHTML()
@@ -523,6 +930,8 @@
 
   atualizarSimulador();
   document.getElementById("historico-treinos").innerHTML=historicoTreinosHTML();
+  ligarMonte();
+  ligarRegistro();
 
   /* ---------- interações ---------- */
   document.querySelectorAll(".aba").forEach(function(botao){
@@ -611,31 +1020,12 @@
       document.querySelectorAll("[data-divisao]").forEach(function(b){b.classList.remove("ativa");});
       botao.classList.add("ativa");
       var d=DIVISOES.filter(function(x){return x.letra===botao.getAttribute("data-divisao");})[0];
+      var titulo="Treino "+d.letra+" — "+d.nome;
+      var itens=d.exercicios.map(function(id){var ex=exPorId(id);return {ex:ex,series:ex.series,reps:String(ex.reps)};});
       var alvo=document.getElementById("modo-treino");
-      alvo.innerHTML=modoTreinoHTML(d);
+      alvo.innerHTML=modoTreinoHTML(titulo,itens);
+      ligarModoTreino(alvo,titulo,itens);
       alvo.scrollIntoView({behavior:"smooth",block:"start"});
-      alvo.querySelectorAll("[data-descanso]").forEach(function(b){
-        b.addEventListener("click",function(){iniciarDescanso(parseInt(b.getAttribute("data-descanso"),10));});
-      });
-      document.getElementById("concluir-treino").addEventListener("click",function(){
-        var cargas={};try{cargas=JSON.parse(localStorage.getItem("painel-cargas")||"{}");}catch(e){}
-        var detalhe=[];
-        alvo.querySelectorAll("[data-carga]").forEach(function(inp){
-          if(inp.value){cargas[inp.getAttribute("data-carga")]=inp.value;}
-        });
-        d.exercicios.forEach(function(id){
-          var ex=exPorId(id),feitas=0;
-          alvo.querySelectorAll('[data-serie^="'+id+'-"]').forEach(function(c){if(c.checked)feitas++;});
-          detalhe.push(ex.nome+": "+feitas+"/"+ex.series+" séries"+(cargas[id]?" · "+cargas[id]+" kg":""));
-        });
-        try{localStorage.setItem("painel-cargas",JSON.stringify(cargas));}catch(e){}
-        var lista=[];try{lista=JSON.parse(localStorage.getItem("painel-treinos")||"[]");}catch(e){}
-        var agora=new Date();
-        lista.push({data:agora.toLocaleDateString("pt-BR"),titulo:"Treino "+d.letra+" — "+d.nome,detalhe:detalhe.join(" · ")});
-        try{localStorage.setItem("painel-treinos",JSON.stringify(lista));}catch(e){}
-        document.getElementById("historico-treinos").innerHTML=historicoTreinosHTML();
-        document.getElementById("treino-feedback").textContent="Treino registrado neste aparelho. Na coleta de sábado eu cruzo com o Google Health. Bom descanso, proteína e sono — é aí que o músculo cresce.";
-      });
     });
   });
 })();
