@@ -66,5 +66,33 @@ window.PAINEL = {
     "Proteína e calorias reais da dieta atual.",
     "Divisão do treino e cargas/progressão.",
     "Confirmação da liberação médica após o repouso."
-  ]
+  ],
+  sonoDetalhe: {
+    data: "Noite de 18 para 19/12/2026",
+    duracao: "7h51", pontuacao: 88, mediaSemana: 75,
+    dormiu: "00:06", acordou: "08:02",
+    fases: [
+      { nome: "Profundo", minutos: 114, rotulo: "1h54", cor: "#43512c" },
+      { nome: "Leve", minutos: 281, rotulo: "4h41", cor: "#9aa87c" },
+      { nome: "REM", minutos: 76, rotulo: "1h16", cor: "#c0562f" },
+      { nome: "Acordado", minutos: 24, rotulo: "24 min", cor: "#e3c9a8" }
+    ],
+    nota: "Qualidade 5 de 5 na faixa. A média da semana (75) mostra o problema: a noite de sábado foi boa, as dos dias úteis é que puxam para baixo."
+  },
+  sinaisVitais: [
+    { nome: "Frequência respiratória", valor: "15 rpm", faixa: true },
+    { nome: "FC de repouso", valor: "76 bpm", faixa: true },
+    { nome: "Variabilidade (VFC)", valor: "25 ms", faixa: true },
+    { nome: "Temperatura da pele", valor: "−0,2 °C", faixa: true },
+    { nome: "Oxigênio no sangue", valor: "não monitorado", faixa: false }
+  ],
+  treinoCardio: {
+    planoApp: "Consolidação e Eficiência",
+    cardioFeito: 369, cardioMeta: 412, cardioPct: 89,
+    passosMetaSemana: 17000,
+    sessoesForcaMeta: "4 sessões de força de 30+ min (em espera durante o repouso)",
+    diasExercicio: "5 de 5",
+    nota: "Semana anterior: 3 sessões de força de 30–39 min e 1 tênis intenso. Semana de 6–12/12 foi de pico de volume, com meta de 5 sessões de 45+ min."
+  },
+  simulador: { pesoAtual: 71.0, musculoAtual: 31.4, gorduraPctAtual: 21.7 }
 };
