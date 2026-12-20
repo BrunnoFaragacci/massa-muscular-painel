@@ -1561,6 +1561,21 @@
       +'<span class="entrada-texto"><span class="entrada-nome">'+esc(nome)+'</span>'
       +'<span class="entrada-desc">'+esc(desc)+'</span></span><span class="seta">›</span></button>';
   }
+  function ultimoMesHTML(){
+    var M=P.ultimoMes;if(!M)return "";
+    function grupo(titulo,itens){
+      return '<div class="cartao"><h3>'+esc(titulo)+'</h3>'+itens.map(function(i){
+        return '<p><strong>'+esc(i.rotulo)+':</strong> '+esc(i.valor)+'<br><span class="sub">'+esc(i.nota)+'</span></p>';
+      }).join("")+'</div>';
+    }
+    return '<div class="cartao" style="margin-top:16px"><p class="rotulo">Google Health · '+esc(M.periodo)+'</p>'
+      +'<h3>O mês em uma frase</h3><p>'+esc(M.resumo)+'</p>'
+      +'<p class="sub" style="font-size:13px">Coletado em '+esc(M.coletadoEm)+' no app. O período inclui treino normal e o início do repouso pós-procedimento (a partir de 17/12).</p></div>'
+      +grupo("Sono do mês",M.sono)
+      +grupo("Movimento e treino",M.movimento)
+      +grupo("Recuperação e sinais vitais",M.recuperacao)
+      +'<div class="cartao"><h3>Leituras do mês</h3><ul>'+M.leituras.map(function(l){return '<li>'+esc(l)+'</li>';}).join("")+'</ul></div>';
+  }
   function semanaHTML(){
     return '<div class="cartao"><h3>Treino e cardio</h3>'+cardioHTML()+'</div>'
       +'<div class="cartao"><h3>'+esc(P.semana.titulo)+'</h3>'+P.semana.itens.map(function(i){return '<p><strong>'+esc(i.rotulo)+':</strong> '+esc(i.valor)+'<br><span class="sub">'+esc(i.nota)+'</span></p>';}).join("")+'</div>'
@@ -1623,6 +1638,7 @@
       +entradaApp("recuperacao","sono","sono","Sono em detalhe","Fases da noite e leitura da semana")
       +entradaApp("recuperacao","vitais","coracao","Sinais vitais","Frequência, variabilidade e temperatura")
       +entradaApp("recuperacao","semana","cardio","Semana e histórico","Cardio, resumo semanal e coletas anteriores")
+      +entradaApp("recuperacao","ultimo-mes","historico","Último mês","Sono, treino e recuperação de 20/11 a 20/12")
       +'<button class="hub-entrada" data-ir-aba-tela="recuperacao:pendencias"><span class="entrada-icone">'+icone("info")+'</span>'
       +'<span class="entrada-texto"><span class="entrada-nome">Pendências <span class="selo-contagem">'+P.pendencias.length+'</span></span>'
       +'<span class="entrada-desc">O que ainda falta para afinar o plano</span></span><span class="seta">›</span></button>'
@@ -1636,6 +1652,8 @@
       +'<div class="cartao" style="margin-top:16px">'+vitaisHTML()+'</div></div>'
       +'<div class="tela-app" data-tela="semana">'+telaTopo("Semana e histórico")
       +'<p class="breadcrumb-tela">Recuperação / Semana</p><h2 class="tela-titulo">Semana e histórico</h2>'+semanaHTML()+'</div>'
+      +'<div class="tela-app" data-tela="ultimo-mes">'+telaTopo("Último mês")
+      +'<p class="breadcrumb-tela">Recuperação / Último mês</p><h2 class="tela-titulo">Último mês</h2>'+ultimoMesHTML()+'</div>'
       +'<div class="tela-app" data-tela="pendencias">'+telaTopo("Pendências")
       +'<p class="breadcrumb-tela">Recuperação / Pendências</p><h2 class="tela-titulo">Ainda falta para afinar</h2>'
       +'<div class="cartao" style="margin-top:16px"><ul>'+P.pendencias.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div></div>';
