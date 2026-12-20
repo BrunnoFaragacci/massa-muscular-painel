@@ -583,6 +583,59 @@
   .resumo-registro .cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .peso-grande{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:center;margin:8px 0}
   @media(max-width:380px){.mini-ind{padding:9px}.mini-ind .rotulo{font-size:10.5px;letter-spacing:.03em}.nav-item{font-size:11.5px}.hub-titulo{font-size:34px}.tela-titulo{font-size:29px}.mini-ind .valor{font-size:17px}.principal-numeros .mini-ind .valor{font-size:19px}.cartao-hoje .veredito{font-size:23px}}
+  /* ===== Dados interativos com filtro de periodo (modelo Gemini aprovado 20/12/2026) ===== */
+  .pilulas-periodo{display:flex;gap:4px;background:#f1e8d8;border-radius:999px;padding:4px;margin:16px 0 6px}
+  .pilula-periodo{flex:1;min-height:44px;border:none;background:transparent;border-radius:999px;font:inherit;font-weight:700;font-size:15px;color:var(--suave);cursor:pointer;padding:8px 6px}
+  .pilula-periodo.ativa{background:var(--terracota);color:#fff;box-shadow:0 4px 12px rgba(194,94,58,.28)}
+  .periodo-nota{font-size:13px;color:var(--suave);margin:6px 2px 0}
+  .medias-rotulo{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--suave);margin:18px 2px 10px}
+  .medias-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:861px){.medias-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .media-cartao{background:#fffefb;border:1px solid rgba(240,231,216,.8);border-radius:18px;box-shadow:var(--sombra);padding:16px;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+  .media-cartao:active{transform:scale(.99)}
+  .media-cartao .rotulo{display:block;font-size:13px;color:var(--suave);font-weight:600;text-transform:none;letter-spacing:0}
+  .media-cartao .valor{display:block;font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0 6px;white-space:nowrap}
+  .media-cartao .valor .unidade{font-size:17px;font-weight:700;color:var(--suave)}
+  .variacao{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1e8d8;color:var(--suave)}
+  .variacao.boa{background:var(--oliva-suave);color:var(--oliva-escuro)}
+  .variacao.ruim{background:var(--terracota-suave);color:var(--terracota)}
+  .base-dias{display:block;font-size:12px;color:var(--suave);margin-top:6px}
+  .grafico-cartao{background:#fffefb;border:1px solid rgba(240,231,216,.8);border-radius:20px;box-shadow:var(--sombra);padding:18px 16px 14px;margin-top:16px}
+  .grafico-cartao h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.015em}
+  .grafico-cartao .grafico-sub{color:var(--suave);font-size:14px;margin:2px 0 8px}
+  .balao-dia{display:inline-block;background:#fff;border:1px solid var(--linha);border-radius:10px;box-shadow:var(--sombra);padding:6px 12px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+  .balao-dia .balao-sub{display:block;font-weight:600;color:var(--suave);font-size:12.5px}
+  .grafico-svg{width:100%;height:auto;display:block}
+  .grafico-svg text{font-family:var(--sans);font-size:10.5px;fill:var(--suave)}
+  .grafico-rodape{background:#f6efe1;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
+  .pilulas-metrica{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:10px -2px 0;scrollbar-width:none}
+  .pilulas-metrica::-webkit-scrollbar{display:none}
+  .pilula-metrica{flex:0 0 auto;min-height:44px;border:1px solid var(--linha);background:#fffefb;border-radius:999px;font:inherit;font-weight:700;font-size:15px;color:var(--tinta);cursor:pointer;padding:8px 18px}
+  .pilula-metrica.ativa{background:var(--terracota);border-color:var(--terracota);color:#fff}
+  .resumo-metrica{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fffefb;border:1px solid rgba(240,231,216,.8);border-radius:20px;box-shadow:var(--sombra);padding:18px 8px;margin-top:16px}
+  .resumo-metrica .item{text-align:center;padding:0 6px;min-width:0}
+  .resumo-metrica .item+.item{border-left:1px solid var(--linha)}
+  .resumo-metrica .rotulo{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+  .resumo-metrica .valor{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .resumo-metrica .quando{display:block;font-size:12.5px;color:var(--suave)}
+  .dia-linha{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fffefb;border:1px solid rgba(240,231,216,.8);border-radius:18px;box-shadow:var(--sombra);padding:14px 16px;margin-top:10px;cursor:pointer;font:inherit;color:inherit;min-height:72px}
+  .dia-linha:active{transform:scale(.99)}
+  .dia-linha .dia-data{flex:0 0 86px;min-width:0}
+  .dia-linha .dia-data .semana{display:block;font-size:13px;color:var(--suave);font-weight:600}
+  .dia-linha .dia-data .sono{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .dia-linha .dia-meio{flex:1;min-width:0}
+  .selo-pontos{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .selo-pontos.excelente{background:var(--oliva-escuro);color:#fff}
+  .selo-pontos.otimo{background:var(--oliva);color:#fff}
+  .selo-pontos.bom{background:#d8dcbd;color:var(--oliva-escuro)}
+  .selo-pontos.regular{background:var(--terracota);color:#fff}
+  .selo-pontos.sem{background:#f1e8d8;color:var(--suave)}
+  .dia-linha .dia-extra{display:block;font-size:12.5px;color:var(--suave);margin-top:4px}
+  .dia-linha .dia-direita{text-align:right;flex:0 0 auto}
+  .dia-linha .dia-direita .disp{display:block;font-weight:800;font-size:15px}
+  .dia-linha .dia-direita .passos{display:block;font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums}
+  .dia-linha .seta{font-size:24px;color:#b7a98f;line-height:1}
+  @media(max-width:380px){.media-cartao .valor{font-size:25px}.resumo-metrica .valor{font-size:19px}.dia-linha .dia-data{flex-basis:74px}.dia-linha{gap:8px;padding:12px}}
 </style>
 </head>
 <body>
@@ -1624,6 +1677,285 @@
       +'<p class="breadcrumb-tela">Corpo / Simulador</p><h2 class="tela-titulo">Simulador de composição</h2>'
       +'<div class="cartao" style="margin-top:16px">'+simuladorHTML()+'</div></div>';
   }
+  /* ---------- dados interativos com filtro de periodo (modelo Gemini aprovado 20/12/2026) ---------- */
+  var dadosUI={periodo:30,metrica:"sonoMin",diaSel:null};
+  var MESES_CURTOS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  var DIAS_SEMANA=["dom","seg","ter","qua","qui","sex","sáb"];
+  function serieDiaria(){return (P.serieDiaria||[]).slice().sort(function(a,b){return a.data<b.data?-1:1;});}
+  function dataISO(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function isoDe(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function fmtDiaCurto(iso){var d=dataISO(iso);return d.getDate()+" "+MESES_CURTOS[d.getMonth()];}
+  function fmtDiaSemana(iso){var d=dataISO(iso);var dia=DIAS_SEMANA[d.getDay()];return dia.charAt(0).toUpperCase()+dia.slice(1)+", "+d.getDate()+" "+MESES_CURTOS[d.getMonth()];}
+  function fmtSonoMin(min){if(min==null)return "—";min=Math.round(min);var h=Math.floor(min/60),m=min%60;return h>0?h+"h"+(m?String(m).padStart(2,"0"):""):m+" min";}
+  function fmtNumero(n){return Math.round(n).toLocaleString("pt-BR");}
+  function janelaSerie(dias,deslocamento){
+    var serie=serieDiaria();if(!serie.length)return [];
+    var ancora=dataISO(serie[serie.length-1].data);
+    var fim=new Date(ancora);fim.setDate(fim.getDate()-(deslocamento||0));
+    var ini=new Date(fim);ini.setDate(ini.getDate()-(dias-1));
+    var iniISO=isoDe(ini),fimISO=isoDe(fim);
+    return serie.filter(function(d){return d.data>=iniISO&&d.data<=fimISO;});
+  }
+  function mediaSerie(entradas,chave){
+    var vals=entradas.map(function(d){return d[chave];}).filter(function(v){return v!=null&&!isNaN(v);});
+    if(!vals.length)return {valor:null,n:0};
+    return {valor:vals.reduce(function(a,b){return a+b;},0)/vals.length,n:vals.length};
+  }
+  function coberturaTexto(entradas,chave,rotulo){
+    var m=mediaSerie(entradas,chave);
+    return m.n<entradas.length?"baseado em "+m.n+" de "+entradas.length+" dias":"";
+  }
+  function pilulasPeriodoHTML(){
+    return '<div class="pilulas-periodo" role="group" aria-label="Filtrar por período">'
+      +[7,30,90].map(function(n){
+        return '<button class="pilula-periodo'+(dadosUI.periodo===n?" ativa":"")+'" data-periodo="'+n+'" aria-pressed="'+(dadosUI.periodo===n)+'">'+n+' dias</button>';
+      }).join("")+'</div>';
+  }
+  function periodoNotaHTML(){
+    var serie=serieDiaria();if(!serie.length)return "";
+    var entradas=janelaSerie(dadosUI.periodo,0);
+    var texto="Mostrando "+fmtDiaCurto(entradas.length?entradas[0].data:serie[0].data)+" a "+fmtDiaCurto(serie[serie.length-1].data);
+    if(entradas.length<dadosUI.periodo)texto+=" · série coletada tem "+serie.length+" dias (desde "+fmtDiaCurto(serie[0].data)+")";
+    texto+=" · lacuna no gráfico = dia sem leitura no app";
+    return '<p class="periodo-nota">'+esc(texto)+'</p>';
+  }
+  function variacaoHTML(atual,anterior,formatar){
+    if(atual.valor==null)return '<span class="variacao">sem leitura no período</span>';
+    if(anterior.valor==null)return '<span class="variacao">sem período anterior coletado</span>';
+    var diff=atual.valor-anterior.valor;
+    if(Math.abs(diff)<0.5)return '<span class="variacao">estável vs. anterior</span>';
+    var classe=diff>0?" boa":" ruim";
+    return '<span class="variacao'+classe+'">'+esc(formatar(diff))+' vs. anterior '+(diff>0?"↑":"↓")+'</span>';
+  }
+  function mediasHTML(){
+    var atual=janelaSerie(dadosUI.periodo,0),anterior=janelaSerie(dadosUI.periodo,dadosUI.periodo);
+    var sono=mediaSerie(atual,"sonoMin"),sonoAnt=mediaSerie(anterior,"sonoMin");
+    var pontos=mediaSerie(atual,"sonoPontos"),pontosAnt=mediaSerie(anterior,"sonoPontos");
+    var disp=mediaSerie(atual,"disposicao"),dispAnt=mediaSerie(anterior,"disposicao");
+    var passos=mediaSerie(atual,"passos"),passosAnt=mediaSerie(anterior,"passos");
+    function cartao(rotulo,valorHTML,variacao,base,metrica){
+      return '<button class="media-cartao" data-abrir-metrica="'+metrica+'" aria-label="Ver '+esc(rotulo)+' em detalhe">'
+        +'<span class="rotulo">'+esc(rotulo)+'</span><span class="valor">'+valorHTML+'</span>'+variacao
+        +(base?'<span class="base-dias">'+esc(base)+'</span>':"")+'</button>';
+    }
+    return '<p class="medias-rotulo">Médias dos últimos '+dadosUI.periodo+' dias</p><div class="medias-grade">'
+      +cartao("Sono médio",sono.valor==null?"—":esc(fmtSonoMin(sono.valor)),
+        variacaoHTML(sono,sonoAnt,function(d){return (d>0?"+":"")+Math.round(d)+" min";}),
+        coberturaTexto(atual,"sonoMin"),"sonoMin")
+      +cartao("Pontuação média",pontos.valor==null?"—":Math.round(pontos.valor)+' <span class="unidade">pts</span>',
+        variacaoHTML(pontos,pontosAnt,function(d){return (d>0?"+":"")+Math.round(d)+" pts";}),
+        coberturaTexto(atual,"sonoPontos"),"sonoMin")
+      +cartao("Disposição média",disp.valor==null?"—":String(Math.round(disp.valor)),
+        variacaoHTML(disp,dispAnt,function(d){return (d>0?"+":"")+Math.round(d);}),
+        coberturaTexto(atual,"disposicao"),"disposicao")
+      +cartao("Passos médios",passos.valor==null?"—":fmtNumero(passos.valor),
+        variacaoHTML(passos,passosAnt,function(d){return passosAnt.valor?((d>0?"+":"")+Math.round(d/passosAnt.valor*100)+"%"):"";}),
+        coberturaTexto(atual,"passos"),"passos")
+      +'</div>';
+  }
+  function diaSelecionado(entradas,chave){
+    if(dadosUI.diaSel){
+      var achado=entradas.filter(function(d){return d.data===dadosUI.diaSel;})[0];
+      if(achado)return achado;
+    }
+    for(var i=entradas.length-1;i>=0;i--){if(entradas[i][chave]!=null)return entradas[i];}
+    return entradas[entradas.length-1]||null;
+  }
+  function barrasSonoHTML(){
+    var entradas=janelaSerie(dadosUI.periodo,0);
+    if(!entradas.length)return "";
+    var media=mediaSerie(entradas,"sonoMin");
+    var sel=diaSelecionado(entradas,"sonoMin");
+    var W=340,H=190,padL=30,padR=8,padT=14,padB=24;
+    var maxVal=Math.max.apply(null,entradas.map(function(d){return d.sonoMin||0;}).concat([480]));
+    var yMax=Math.ceil(maxVal*1.12/60)*60;
+    function y(v){return padT+(H-padT-padB)*(1-v/yMax);}
+    var slot=(W-padL-padR)/entradas.length;
+    var larguraBarra=Math.max(2,Math.min(16,slot*0.62));
+    var svg='<svg class="grafico-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de barras do sono por dia">';
+    [300,420,540].forEach(function(v){
+      if(v>yMax)return;
+      svg+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eee2cd" stroke-width="1"/>'
+        +'<text x="'+(padL-5)+'" y="'+(y(v)+3)+'" text-anchor="end">'+Math.round(v/60)+'h</text>';
+    });
+    if(media.valor!=null){
+      svg+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(media.valor)+'" y2="'+y(media.valor)+'" stroke="#43512c" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    }
+    entradas.forEach(function(d,i){
+      var cx=padL+slot*i+slot/2;
+      var selecionado=sel&&d.data===sel.data;
+      if(d.sonoMin!=null){
+        svg+='<rect x="'+(cx-larguraBarra/2)+'" y="'+y(d.sonoMin)+'" width="'+larguraBarra+'" height="'+(y(0)-y(d.sonoMin))+'" rx="2" fill="'+(selecionado?"#43512c":"#e0d0ae")+'"/>';
+      }else{
+        svg+='<rect x="'+(cx-larguraBarra/2)+'" y="'+(y(0)-3)+'" width="'+larguraBarra+'" height="3" rx="1.5" fill="#e8ddcb"/>';
+      }
+      svg+='<rect x="'+(padL+slot*i)+'" y="'+padT+'" width="'+slot+'" height="'+(H-padT-padB)+'" fill="transparent" data-barra-dia="'+d.data+'" style="cursor:pointer"><title>'+esc(fmtDiaSemana(d.data))+'</title></rect>';
+    });
+    var rotulos=[0,Math.floor((entradas.length-1)/2),entradas.length-1];
+    rotulos.forEach(function(i,pos){
+      if(!entradas[i])return;
+      var cx=padL+slot*i+slot/2;
+      var ancora=pos===0?"start":pos===2?"end":"middle";
+      svg+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="'+ancora+'">'+esc(fmtDiaCurto(entradas[i].data))+'</text>';
+    });
+    svg+='</svg>';
+    var balao=sel?'<span class="balao-dia">'+esc(fmtDiaSemana(sel.data))+' · '+(sel.sonoMin!=null?esc(fmtSonoMin(sel.sonoMin)):"sem leitura")
+      +(sel.sonoPontos!=null?'<span class="balao-sub">pontuação '+sel.sonoPontos+(sel.dormiu&&sel.acordou?" · "+esc(sel.dormiu)+"–"+esc(sel.acordou):"")+'</span>':"")+'</span>':"";
+    var comLeitura=entradas.filter(function(d){return d.sonoMin!=null;});
+    var metaDias=comLeitura.filter(function(d){return d.sonoMin>=450;}).length;
+    return '<div class="grafico-cartao"><h3>Sono por dia</h3>'
+      +'<p class="grafico-sub">Média do período: '+(media.valor==null?"—":esc(fmtSonoMin(media.valor)))+' · toque numa barra para ver o dia</p>'
+      +balao+svg
+      +'<div class="grafico-rodape">Meta de 7h30 atingida em '+metaDias+' de '+comLeitura.length+' noites com leitura</div></div>';
+  }
+  function analiseHTML(){
+    if(!serieDiaria().length)return "";
+    return pilulasPeriodoHTML()+periodoNotaHTML()+mediasHTML()+barrasSonoHTML();
+  }
+  var METRICAS={
+    sonoMin:{nome:"Sono",titulo:"Evolução do sono",meta:450,metaRotulo:"Meta 7h30",
+      fmt:function(v){return fmtSonoMin(v);},
+      detalheDia:function(d){return (d.sonoPontos!=null?"pontuação "+d.sonoPontos:"")+(d.dormiu&&d.acordou?" · "+d.dormiu+"–"+d.acordou:"");}},
+    disposicao:{nome:"Disposição",titulo:"Evolução da disposição",meta:null,
+      fmt:function(v){return String(Math.round(v));},
+      detalheDia:function(d){return d.sonoMin!=null?"sono "+fmtSonoMin(d.sonoMin):"";}},
+    fcRepouso:{nome:"FC repouso",titulo:"Evolução da FC de repouso",meta:null,
+      fmt:function(v){return Math.round(v)+" bpm";},
+      detalheDia:function(d){return d.vfc!=null?"variabilidade "+d.vfc+" ms":"";}},
+    passos:{nome:"Passos",titulo:"Evolução dos passos",meta:null,
+      fmt:function(v){return fmtNumero(v);},
+      detalheDia:function(d){return d.exercicio?d.exercicio:"";}}
+  };
+  function linhaMetricaHTML(){
+    var cfg=METRICAS[dadosUI.metrica],chave=dadosUI.metrica;
+    var entradas=janelaSerie(dadosUI.periodo,0);
+    var comValor=entradas.filter(function(d){return d[chave]!=null;});
+    if(!comValor.length){
+      return '<div class="grafico-cartao"><h3>'+esc(cfg.titulo)+'</h3><p class="grafico-sub">Sem leitura desta métrica no período selecionado.</p></div>';
+    }
+    var sel=diaSelecionado(entradas,chave);
+    var valores=comValor.map(function(d){return d[chave];});
+    var min=Math.min.apply(null,valores),max=Math.max.apply(null,valores);
+    var media=mediaSerie(entradas,chave);
+    var yMin=min,yMax=max;
+    if(cfg.meta!=null){yMin=Math.min(yMin,cfg.meta);yMax=Math.max(yMax,cfg.meta);}
+    var folga=Math.max((yMax-yMin)*0.18,1);yMin-=folga;yMax+=folga;
+    if(chave!=="sonoMin")yMin=Math.max(0,yMin);
+    var W=340,H=210,padL=38,padR=10,padT=16,padB=26;
+    function x(i){return entradas.length===1?W/2:padL+(W-padL-padR)*i/(entradas.length-1);}
+    function y(v){return padT+(H-padT-padB)*(1-(v-yMin)/(yMax-yMin));}
+    var svg='<svg class="grafico-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de linha: '+esc(cfg.titulo)+'">';
+    [yMin+folga,(yMin+yMax)/2,yMax-folga].forEach(function(v){
+      svg+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eee2cd" stroke-width="1"/>'
+        +'<text x="'+(padL-5)+'" y="'+(y(v)+3)+'" text-anchor="end">'+esc(chave==="sonoMin"?Math.round(v/60)+"h":chave==="passos"?fmtNumero(v):String(Math.round(v)))+'</text>';
+    });
+    if(cfg.meta!=null){
+      svg+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(cfg.meta)+'" y2="'+y(cfg.meta)+'" stroke="#43512c" stroke-width="1.3" stroke-dasharray="5 4"/>'
+        +'<text x="'+(W-padR)+'" y="'+(y(cfg.meta)-5)+'" text-anchor="end">'+esc(cfg.metaRotulo)+'</text>';
+    }
+    var segmentos=[],atual=[];
+    entradas.forEach(function(d,i){
+      if(d[chave]!=null)atual.push([x(i),y(d[chave])]);
+      else if(atual.length){segmentos.push(atual);atual=[];}
+    });
+    if(atual.length)segmentos.push(atual);
+    segmentos.forEach(function(seg){
+      if(seg.length>1){
+        var dAttr=seg.map(function(p,i){return (i===0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");
+        svg+='<path d="'+dAttr+' L'+seg[seg.length-1][0].toFixed(1)+' '+(H-padB)+' L'+seg[0][0].toFixed(1)+' '+(H-padB)+' Z" fill="rgba(194,94,58,.10)" stroke="none"/>'
+          +'<path d="'+dAttr+'" fill="none" stroke="#c25e3a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
+    });
+    entradas.forEach(function(d,i){
+      if(d[chave]==null)return;
+      var selecionado=sel&&d.data===sel.data;
+      svg+='<circle cx="'+x(i)+'" cy="'+y(d[chave])+'" r="'+(selecionado?6:3.2)+'" fill="'+(selecionado?"#fffefb":"#c25e3a")+'" stroke="#c25e3a" stroke-width="'+(selecionado?3:1.4)+'"/>'
+        +'<circle cx="'+x(i)+'" cy="'+y(d[chave])+'" r="15" fill="transparent" data-ponto-dia="'+d.data+'" style="cursor:pointer"><title>'+esc(fmtDiaSemana(d.data))+'</title></circle>';
+    });
+    [0,Math.floor((entradas.length-1)/2),entradas.length-1].forEach(function(i,pos){
+      if(!entradas[i])return;
+      var ancora=pos===0?"start":pos===2?"end":"middle";
+      svg+='<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="'+ancora+'">'+esc(fmtDiaCurto(entradas[i].data))+'</text>';
+    });
+    svg+='</svg>';
+    var diaMin=comValor.filter(function(d){return d[chave]===min;})[0];
+    var diaMax=comValor.filter(function(d){return d[chave]===max;})[0];
+    var desvio=Math.sqrt(valores.reduce(function(a,v){return a+Math.pow(v-media.valor,2);},0)/valores.length);
+    var cv=media.valor?desvio/media.valor:0;
+    var variacaoTexto=cv<0.1?"baixa":cv<0.2?"moderada":"alta";
+    var balao=sel?'<span class="balao-dia">'+esc(fmtDiaSemana(sel.data))+' · '+(sel[chave]!=null?esc(cfg.fmt(sel[chave])):"sem leitura")
+      +(cfg.detalheDia(sel)?'<span class="balao-sub">'+esc(cfg.detalheDia(sel))+'</span>':"")+'</span>':"";
+    return '<div class="grafico-cartao"><h3>'+esc(cfg.titulo)+' ('+dadosUI.periodo+' dias)</h3>'
+      +'<p class="grafico-sub">Filtro ativo: últimos '+dadosUI.periodo+' dias · toque num ponto para ver o dia</p>'
+      +balao+svg+'</div>'
+      +'<div class="resumo-metrica">'
+      +'<div class="item"><span class="rotulo">Média</span><span class="valor">'+esc(cfg.fmt(media.valor))+'</span><span class="quando">'+media.n+' dias</span></div>'
+      +'<div class="item"><span class="rotulo">Mínimo</span><span class="valor">'+esc(cfg.fmt(min))+'</span><span class="quando">'+esc(fmtDiaCurto(diaMin.data))+'</span></div>'
+      +'<div class="item"><span class="rotulo">Máximo</span><span class="valor">'+esc(cfg.fmt(max))+'</span><span class="quando">'+esc(fmtDiaCurto(diaMax.data))+'</span></div>'
+      +'</div>'
+      +'<div class="grafico-rodape">Variação no período: '+variacaoTexto+(chave==="sonoMin"?" · regularidade é o gargalo, não a qualidade das fases":"")+'</div>';
+  }
+  function metricaHTML(){
+    return pilulasPeriodoHTML()+periodoNotaHTML()
+      +'<div class="pilulas-metrica" role="group" aria-label="Escolher métrica">'
+      +Object.keys(METRICAS).map(function(chave){
+        return '<button class="pilula-metrica'+(dadosUI.metrica===chave?" ativa":"")+'" data-metrica="'+chave+'" aria-pressed="'+(dadosUI.metrica===chave)+'">'+esc(METRICAS[chave].nome)+'</button>';
+      }).join("")+'</div>'
+      +linhaMetricaHTML();
+  }
+  function seloPontosHTML(pontos){
+    if(pontos==null)return '<span class="selo-pontos sem">sem leitura</span>';
+    var classe=pontos>=90?"excelente":pontos>=80?"otimo":pontos>=70?"bom":"regular";
+    var rotulo=pontos>=90?"Excelente":pontos>=80?"Ótimo":pontos>=70?"Bom":"Regular";
+    return '<span class="selo-pontos '+classe+'">'+pontos+' · '+rotulo+'</span>';
+  }
+  function rotuloDisposicao(v){
+    if(v==null)return "—";
+    return v>=75?"Alta":v>=60?"Boa":v>=45?"Média":"Baixa";
+  }
+  function diasHTML(){
+    var entradas=janelaSerie(dadosUI.periodo,0).slice().reverse();
+    var comSono=entradas.filter(function(d){return d.sonoMin!=null;}).length;
+    return pilulasPeriodoHTML()+periodoNotaHTML()
+      +'<p class="periodo-nota" style="margin-top:12px">'+entradas.length+' dias no período · '+comSono+' com leitura de sono · toque num dia para ver no gráfico</p>'
+      +entradas.map(function(d){
+        var extra=[];
+        if(d.dormiu&&d.acordou)extra.push(d.dormiu+"–"+d.acordou);
+        if(d.fcRepouso!=null)extra.push("FC "+d.fcRepouso+" bpm");
+        if(d.exercicio)extra.push(d.exercicio);
+        return '<button class="dia-linha" data-dia-linha="'+d.data+'" aria-label="Ver '+esc(fmtDiaSemana(d.data))+' no gráfico">'
+          +'<span class="dia-data"><span class="semana">'+esc(fmtDiaSemana(d.data))+'</span>'
+          +'<span class="sono">'+(d.sonoMin!=null?esc(fmtSonoMin(d.sonoMin)):"—")+'</span></span>'
+          +'<span class="dia-meio">'+seloPontosHTML(d.sonoPontos)
+          +(extra.length?'<span class="dia-extra">'+esc(extra.join(" · "))+'</span>':"")+'</span>'
+          +'<span class="dia-direita"><span class="disp">'+esc(rotuloDisposicao(d.disposicao))+(d.disposicao!=null?" "+d.disposicao:"")+'</span>'
+          +'<span class="passos">'+(d.passos!=null?fmtNumero(d.passos)+" passos":"passos —")+'</span></span>'
+          +'<span class="seta">›</span></button>';
+      }).join("");
+  }
+  function renderDadosInterativos(){
+    var analise=document.getElementById("rec-analise");
+    if(analise)analise.innerHTML=analiseHTML();
+    var metrica=document.getElementById("rec-metrica");
+    if(metrica)metrica.innerHTML=metricaHTML();
+    var dias=document.getElementById("rec-dias");
+    if(dias)dias.innerHTML=diasHTML();
+  }
+  document.addEventListener("click",function(ev){
+    if(!ev.target.closest)return;
+    var periodo=ev.target.closest("[data-periodo]");
+    if(periodo){dadosUI.periodo=+periodo.getAttribute("data-periodo");dadosUI.diaSel=null;renderDadosInterativos();return;}
+    var metrica=ev.target.closest("[data-metrica]");
+    if(metrica){dadosUI.metrica=metrica.getAttribute("data-metrica");renderDadosInterativos();return;}
+    var abrir=ev.target.closest("[data-abrir-metrica]");
+    if(abrir){dadosUI.metrica=abrir.getAttribute("data-abrir-metrica");renderDadosInterativos();irPara("recuperacao","metrica");return;}
+    var barra=ev.target.closest("[data-barra-dia]");
+    if(barra){dadosUI.diaSel=barra.getAttribute("data-barra-dia");renderDadosInterativos();return;}
+    var ponto=ev.target.closest("[data-ponto-dia]");
+    if(ponto){dadosUI.diaSel=ponto.getAttribute("data-ponto-dia");renderDadosInterativos();return;}
+    var linha=ev.target.closest("[data-dia-linha]");
+    if(linha){dadosUI.diaSel=linha.getAttribute("data-dia-linha");dadosUI.metrica="sonoMin";renderDadosInterativos();irPara("recuperacao","metrica");return;}
+  });
   function recuperacaoHTML(){
     var S=P.sonoDetalhe;
     return '<div class="tela-app ativa" data-tela="hub">'
@@ -1635,6 +1967,9 @@
       +'<div class="mini-ind"><span class="rotulo">Pontuação</span><span class="valor">'+S.pontuacao+'/100</span></div>'
       +'<div class="mini-ind"><span class="rotulo">Média do mês</span><span class="valor">'+S.mediaMes+'</span></div>'
       +'</div><p class="sub" style="margin-top:12px;font-size:14px">Dormiu '+esc(S.dormiu)+' · acordou '+esc(S.acordou)+'. A regularidade nos dias úteis é o gargalo.</p></div>'
+      +'<div id="rec-analise">'+analiseHTML()+'</div>'
+      +entradaApp("recuperacao","metrica","historico","Métrica em detalhe","Sono, disposição, FC e passos no período")
+      +entradaApp("recuperacao","dias","historico","Lista de dias","Cada dia com sono, disposição e passos")
       +entradaApp("recuperacao","sono","sono","Sono em detalhe","Fases da noite e leitura da semana")
       +entradaApp("recuperacao","vitais","coracao","Sinais vitais","Frequência, variabilidade e temperatura")
       +entradaApp("recuperacao","semana","cardio","Semana e histórico","Cardio, resumo semanal e coletas anteriores")
@@ -1654,6 +1989,12 @@
       +'<p class="breadcrumb-tela">Recuperação / Semana</p><h2 class="tela-titulo">Semana e histórico</h2>'+semanaHTML()+'</div>'
       +'<div class="tela-app" data-tela="ultimo-mes">'+telaTopo("Último mês")
       +'<p class="breadcrumb-tela">Recuperação / Último mês</p><h2 class="tela-titulo">Último mês</h2>'+ultimoMesHTML()+'</div>'
+      +'<div class="tela-app" data-tela="metrica">'+telaTopo("Métrica")
+      +'<p class="breadcrumb-tela">Recuperação / Métrica</p><h2 class="tela-titulo">Métrica em detalhe</h2>'
+      +'<div id="rec-metrica">'+metricaHTML()+'</div></div>'
+      +'<div class="tela-app" data-tela="dias">'+telaTopo("Histórico")
+      +'<p class="breadcrumb-tela">Recuperação / Histórico</p><h2 class="tela-titulo">Lista de dias</h2>'
+      +'<div id="rec-dias">'+diasHTML()+'</div></div>'
       +'<div class="tela-app" data-tela="pendencias">'+telaTopo("Pendências")
       +'<p class="breadcrumb-tela">Recuperação / Pendências</p><h2 class="tela-titulo">Ainda falta para afinar</h2>'
       +'<div class="cartao" style="margin-top:16px"><ul>'+P.pendencias.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div></div>';

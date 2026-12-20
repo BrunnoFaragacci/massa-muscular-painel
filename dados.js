@@ -122,4 +122,38 @@ window.PAINEL = {
       "Passos baixos no dia a dia (3.628/dia) convivem com treino forte — o movimento fora da academia é onde há espaço fácil de ganhar, depois da liberação."
     ]
   }
+,
+  // Série dia a dia coletada em 20/12/2026 no Google Health (BlueStacks). null = dia sem leitura no app.
+  serieDiaria: [
+    {"data": "2026-11-21", "sonoMin": 249, "sonoPontos": 52, "dormiu": "00:55", "acordou": "05:20", "disposicao": null, "fcRepouso": 75, "vfc": 27, "passos": 2482, "exercicio": null},
+    {"data": "2026-11-22", "sonoMin": 312, "sonoPontos": 79, "dormiu": "02:51", "acordou": "08:09", "disposicao": null, "fcRepouso": 72, "vfc": 37, "passos": 1112, "exercicio": null},
+    {"data": "2026-11-23", "sonoMin": 431, "sonoPontos": 87, "dormiu": "00:32", "acordou": "07:46", "disposicao": 68, "fcRepouso": 71, "vfc": 39, "passos": 5864, "exercicio": "Ciclismo 18min + Caminhada 17min + Ciclismo 13min"},
+    {"data": "2026-11-24", "sonoMin": 332, "sonoPontos": 79, "dormiu": "02:44", "acordou": "08:18", "disposicao": 55, "fcRepouso": 73, "vfc": 29, "passos": 6496, "exercicio": "Esportes com raquete 1h23 + Treino 1h20 + Motorcycle 10min"},
+    {"data": "2026-11-25", "sonoMin": 355, "sonoPontos": 81, "dormiu": "01:45", "acordou": "07:47", "disposicao": 54, "fcRepouso": 75, "vfc": 28, "passos": 4534, "exercicio": "Treino 59min + Caminhada 15min + Caminhada 16min + Motorcycle 11min"},
+    {"data": "2026-11-26", "sonoMin": 382, "sonoPontos": 75, "dormiu": "01:02", "acordou": "07:44", "disposicao": 64, "fcRepouso": 74, "vfc": 35, "passos": 2011, "exercicio": "Ciclismo 16min"},
+    {"data": "2026-11-27", "sonoMin": 399, "sonoPontos": 79, "dormiu": "23:19", "acordou": "06:10", "disposicao": 56, "fcRepouso": 74, "vfc": 32, "passos": 3591, "exercicio": "Esportes com raquete 20min + Motorcycle 38min + Treino 10min + Esportes com raquete 31min + Ciclismo 15min + Treino 37min"},
+    {"data": "2026-11-28", "sonoMin": 320, "sonoPontos": 62, "dormiu": "03:05", "acordou": "08:41", "disposicao": 51, "fcRepouso": 76, "vfc": 27, "passos": 2409, "exercicio": null},
+    {"data": "2026-11-29", "sonoMin": 426, "sonoPontos": 87, "dormiu": "00:56", "acordou": "08:06", "disposicao": 54, "fcRepouso": 77, "vfc": 30, "passos": 1286, "exercicio": null},
+    {"data": "2026-11-30", "sonoMin": 330, "sonoPontos": null, "dormiu": "22:22", "acordou": "07:20", "disposicao": 62, "fcRepouso": 75, "vfc": 38, "passos": 2184, "exercicio": "Treino 47min + Motorcycle 12min"},
+    {"data": "2026-12-01", "sonoMin": 404, "sonoPontos": 81, "dormiu": "00:11", "acordou": "07:04", "disposicao": 77, "fcRepouso": 74, "vfc": 41, "passos": 2278, "exercicio": "Ciclismo 11min + Treino 2h34 + Motorcycle 12min"},
+    {"data": "2026-12-02", "sonoMin": null, "sonoPontos": null, "dormiu": null, "acordou": null, "disposicao": null, "fcRepouso": 74, "vfc": null, "passos": 2889, "exercicio": null},
+    {"data": "2026-12-03", "sonoMin": 371, "sonoPontos": 74, "dormiu": "00:25", "acordou": "06:45", "disposicao": 56, "fcRepouso": 75, "vfc": 33, "passos": 3240, "exercicio": "Treino 30min + Esportes com raquete 36min + Caminhada 17min"},
+    {"data": "2026-12-04", "sonoMin": 482, "sonoPontos": 76, "dormiu": "23:03", "acordou": "08:35", "disposicao": 55, "fcRepouso": 77, "vfc": 28, "passos": 1637, "exercicio": "Treino 2h02 + Motorcycle 11min"},
+    {"data": "2026-12-05", "sonoMin": 351, "sonoPontos": 65, "dormiu": "01:44", "acordou": "08:14", "disposicao": 63, "fcRepouso": 77, "vfc": 34, "passos": 6333, "exercicio": "Tênis 1h17 + Treinamento de força 10min"},
+    {"data": "2026-12-06", "sonoMin": 494, "sonoPontos": 90, "dormiu": "00:07", "acordou": "08:26", "disposicao": 55, "fcRepouso": 77, "vfc": 27, "passos": 821, "exercicio": null},
+    {"data": "2026-12-07", "sonoMin": 328, "sonoPontos": 62, "dormiu": "23:02", "acordou": "07:35", "disposicao": 63, "fcRepouso": 77, "vfc": 35, "passos": 3479, "exercicio": "Treino 38min + Motorcycle 13min"},
+    {"data": "2026-12-08", "sonoMin": 337, "sonoPontos": 65, "dormiu": "01:08", "acordou": "06:56", "disposicao": 52, "fcRepouso": 77, "vfc": 30, "passos": 6857, "exercicio": "Tênis 1h48 + Motorcycle 14min"},
+    {"data": "2026-12-09", "sonoMin": 294, "sonoPontos": 61, "dormiu": "02:32", "acordou": "07:39", "disposicao": 20, "fcRepouso": 78, "vfc": 20, "passos": 2380, "exercicio": "Caminhada 18min + Motorcycle 10min"},
+    {"data": "2026-12-10", "sonoMin": 324, "sonoPontos": 68, "dormiu": "01:50", "acordou": "07:26", "disposicao": 52, "fcRepouso": 78, "vfc": 29, "passos": 1313, "exercicio": null},
+    {"data": "2026-12-11", "sonoMin": 438, "sonoPontos": 83, "dormiu": "23:50", "acordou": "07:15", "disposicao": 53, "fcRepouso": 78, "vfc": 26, "passos": 3603, "exercicio": "Motorcycle 18min + Treino 14min + Treino 39min + Caminhada 18min"},
+    {"data": "2026-12-12", "sonoMin": 432, "sonoPontos": 83, "dormiu": "23:46", "acordou": "07:02", "disposicao": 65, "fcRepouso": 76, "vfc": 34, "passos": 6098, "exercicio": "Ciclismo 15min + Tênis 1h + Tênis 40min"},
+    {"data": "2026-12-13", "sonoMin": 254, "sonoPontos": 64, "dormiu": "03:49", "acordou": "08:07", "disposicao": 49, "fcRepouso": 75, "vfc": 31, "passos": 3448, "exercicio": "Tênis 40min"},
+    {"data": "2026-12-14", "sonoMin": 398, "sonoPontos": 82, "dormiu": "00:34", "acordou": "07:19", "disposicao": 56, "fcRepouso": 75, "vfc": 29, "passos": 5196, "exercicio": "Treino 3h06 + Motorcycle 10min + Motorcycle 12min"},
+    {"data": "2026-12-15", "sonoMin": 421, "sonoPontos": 67, "dormiu": "23:35", "acordou": "07:04", "disposicao": 55, "fcRepouso": 76, "vfc": 28, "passos": 6662, "exercicio": "Treino 1h22 + Caminhada 17min + Caminhada 15min"},
+    {"data": "2026-12-16", "sonoMin": null, "sonoPontos": null, "dormiu": null, "acordou": null, "disposicao": null, "fcRepouso": 76, "vfc": null, "passos": 6752, "exercicio": "Caminhada 20min"},
+    {"data": "2026-12-17", "sonoMin": 338, "sonoPontos": 76, "dormiu": "01:00", "acordou": "06:41", "disposicao": 56, "fcRepouso": 74, "vfc": 30, "passos": 6760, "exercicio": "Caminhada 19min"},
+    {"data": "2026-12-18", "sonoMin": 349, "sonoPontos": 70, "dormiu": "01:10", "acordou": "07:08", "disposicao": 47, "fcRepouso": 75, "vfc": 25, "passos": 3114, "exercicio": null},
+    {"data": "2026-12-19", "sonoMin": 471, "sonoPontos": 88, "dormiu": "00:06", "acordou": "08:02", "disposicao": 45, "fcRepouso": 76, "vfc": 25, "passos": 2980, "exercicio": null},
+    {"data": "2026-12-20", "sonoMin": 346, "sonoPontos": 76, "dormiu": "03:20", "acordou": "09:10", "disposicao": 39, "fcRepouso": 79, "vfc": 25, "passos": 2530, "exercicio": "Caminhada 20min"}
+  ]
 };
