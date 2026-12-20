@@ -821,7 +821,7 @@
     var disp=P.kpis.filter(function(k){return k.rotulo==="Disposição";})[0]||{valor:"—",detalhe:""};
     var fc=P.kpis.filter(function(k){return k.rotulo==="FC de repouso";})[0]||{valor:"—",detalhe:""};
     var itens=[
-      {rotulo:"Sono",valor:P.sonoDetalhe.duracao,detalhe:"pontuação "+P.sonoDetalhe.pontuacao+" · média "+P.sonoDetalhe.mediaSemana,icone:"sono",destino:"recuperacao:sono"},
+      {rotulo:"Sono",valor:P.sonoDetalhe.duracao,detalhe:"pontuação "+P.sonoDetalhe.pontuacao+" · média do mês "+P.sonoDetalhe.mediaMes,icone:"sono",destino:"recuperacao:sono"},
       {rotulo:"Disposição",valor:disp.valor,detalhe:disp.detalhe,icone:"disposicao",destino:"recuperacao:vitais"},
       {rotulo:"FC de repouso",valor:fc.valor,detalhe:fc.detalhe,icone:"coracao",destino:"recuperacao:vitais"},
       {rotulo:"Cardio semanal",valor:P.treinoCardio.cardioPct+"%",detalhe:P.treinoCardio.cardioFeito+" de "+P.treinoCardio.cardioMeta+" pontos",icone:"cardio",destino:"recuperacao:semana"}
@@ -843,7 +843,7 @@
       +'<div class="legenda">'+S.fases.map(function(f){
         return '<div><span class="ponto-cor" style="background:'+f.cor+'"></span>'+esc(f.nome)+': <strong>'+esc(f.rotulo)+'</strong> ('+Math.round(f.minutos/total*100)+'%)</div>';
       }).join("")
-      +'<div style="margin-top:10px" class="sub">Dormiu '+esc(S.dormiu)+' · Acordou '+esc(S.acordou)+'<br>Média da semana: <strong>'+S.mediaSemana+'</strong> de pontuação</div></div></div>'
+      +'<div style="margin-top:10px" class="sub">Dormiu '+esc(S.dormiu)+' · Acordou '+esc(S.acordou)+'<br>Média do mês: <strong>'+S.mediaMes+'</strong> de pontuação</div></div></div>'
       +'<p class="sub" style="margin-top:12px">'+esc(S.nota)+'</p>';
   }
   function vitaisHTML(){
@@ -1633,7 +1633,7 @@
       +'<div class="principal-numeros">'
       +'<div class="mini-ind"><span class="rotulo">Duração</span><span class="valor">'+esc(S.duracao)+'</span></div>'
       +'<div class="mini-ind"><span class="rotulo">Pontuação</span><span class="valor">'+S.pontuacao+'/100</span></div>'
-      +'<div class="mini-ind"><span class="rotulo">Média da semana</span><span class="valor">'+S.mediaSemana+'</span></div>'
+      +'<div class="mini-ind"><span class="rotulo">Média do mês</span><span class="valor">'+S.mediaMes+'</span></div>'
       +'</div><p class="sub" style="margin-top:12px;font-size:14px">Dormiu '+esc(S.dormiu)+' · acordou '+esc(S.acordou)+'. A regularidade nos dias úteis é o gargalo.</p></div>'
       +entradaApp("recuperacao","sono","sono","Sono em detalhe","Fases da noite e leitura da semana")
       +entradaApp("recuperacao","vitais","coracao","Sinais vitais","Frequência, variabilidade e temperatura")

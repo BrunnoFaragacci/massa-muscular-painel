@@ -14,9 +14,9 @@ window.PAINEL = {
     { rotulo: "Peso", valor: "71,0 kg", detalhe: "+1,6 kg desde setembro", tom: "neutro" },
     { rotulo: "Massa muscular", valor: "31,4 kg", detalhe: "+0,6 kg em 74 dias", tom: "bom" },
     { rotulo: "Gordura corporal", valor: "21,7%", detalhe: "estável (+0,2 p.p.)", tom: "atencao" },
-    { rotulo: "Sono (última noite)", valor: "7h51", detalhe: "pontuação 88 · bom", tom: "bom" },
-    { rotulo: "Disposição", valor: "45", detalhe: "baixa para a noite que foi", tom: "atencao" },
-    { rotulo: "FC de repouso", valor: "76 bpm", detalhe: "variabilidade 25 ms", tom: "neutro" }
+    { rotulo: "Sono (última noite)", valor: "5h46", detalhe: "pontuação 76 · noite curta", tom: "atencao" },
+    { rotulo: "Disposição", valor: "39", detalhe: "moderada, em queda no repouso", tom: "atencao" },
+    { rotulo: "FC de repouso", valor: "79 bpm", detalhe: "variabilidade 25 ms", tom: "atencao" }
   ],
   exames: [
     { data: "04/09/2026", rotulo: "Setembro", peso: 69.4, musculo: 30.8, gorduraPct: 21.5, gorduraKg: 14.9, visceral: 6, inbody: 74, tmb: 1547 },
@@ -40,16 +40,16 @@ window.PAINEL = {
     leitura: "O ganho veio mais do tronco (+0,40 kg) e do lado direito. Braço e perna esquerdos quase não mexeram — vale um exercício unilateral a mais para o lado esquerdo quando o treino voltar, sem obsessão: bioimpedância tem margem de erro."
   },
   semana: {
-    titulo: "Semana de 19/12/2026",
+    titulo: "Semana até 20/12/2026",
     itens: [
-      { rotulo: "Sono", valor: "7h51 · pontuação 88", nota: "Noite boa, mas o ritmo varia muito na semana: noites curtas nos dias úteis e recuperação longa no fim de semana." },
-      { rotulo: "Recuperação", valor: "Disposição 45 · FC repouso 76 bpm · variabilidade 25 ms", nota: "Sinais vitais 4 de 5 na faixa. A FC de repouso subiu e a variabilidade caiu ao longo da semana — tendência de cansaço acumulado, não diagnóstico." },
-      { rotulo: "Treino", valor: "5 de 5 dias com exercício · cardio 89% (369 de 412)", nota: "Semana anterior: 3 sessões de força de 30–39 min e 1 tênis intenso. Agora, repouso total até ~27/12." }
+      { rotulo: "Sono", valor: "5h46 · pontuação 76", nota: "Noite de 19 para 20/12 curta e tarde (03:20–09:10). No mês, a média é 6h06 e pontuação 74 — o ritmo irregular segue sendo o gargalo." },
+      { rotulo: "Recuperação", valor: "Disposição 39 · FC repouso 79 bpm · variabilidade 25 ms", nota: "Leitura de 20/12, no repouso pós-procedimento. FC de repouso subindo e variabilidade baixa no fim do mês — tendência de cansaço acumulado, não diagnóstico." },
+      { rotulo: "Treino", valor: "Semana até 19/12: 5 de 5 dias com exercício · cardio 89% (369 de 412)", nota: "Semana anterior: 3 sessões de força de 30–39 min e 1 tênis intenso. Agora, repouso total até ~27/12." }
     ]
   },
   insight: {
-    titulo: "O sono irregular é o gargalo da semana",
-    corpo: "O ganho até aqui foi limpo: +0,6 kg de músculo em 74 dias com o percentual de gordura estável. O que segura o próximo salto não é treino nem comida — é a regularidade do sono. A disposição de 45 depois de uma noite de 7h51 mostra a conta das noites curtas da semana. E a gordura segue concentrada no tronco (8,1 kg), o que pede ganho bem limpo daqui pra frente."
+    titulo: "O sono irregular é o gargalo do mês",
+    corpo: "O ganho até aqui foi limpo: +0,6 kg de músculo em 74 dias com o percentual de gordura estável. O que segura o próximo salto não é treino nem comida — é a regularidade do sono. A noite de 19 para 20/12 foi de 5h46 (dormiu 03:20), a média do mês é 6h06 e a disposição caiu para 39 — é a conta do sono curto e irregular. E a gordura segue concentrada no tronco (8,1 kg), o que pede ganho bem limpo daqui pra frente."
   },
   plano: [
     "Repouso até cerca de 27/12/2026 — sem treino até a liberação médica.",
@@ -68,22 +68,21 @@ window.PAINEL = {
     "Confirmação da liberação médica após o repouso."
   ],
   sonoDetalhe: {
-    data: "Noite de 18 para 19/12/2026",
-    duracao: "7h51", pontuacao: 88, mediaSemana: 75,
-    dormiu: "00:06", acordou: "08:02",
+    data: "Noite de 19 para 20/12/2026",
+    duracao: "5h46", pontuacao: 76, mediaMes: 74,
+    dormiu: "03:20", acordou: "09:10",
     fases: [
-      { nome: "Profundo", minutos: 114, rotulo: "1h54", cor: "#43512c" },
-      { nome: "Leve", minutos: 281, rotulo: "4h41", cor: "#9aa87c" },
-      { nome: "REM", minutos: 76, rotulo: "1h16", cor: "#c0562f" },
-      { nome: "Acordado", minutos: 24, rotulo: "24 min", cor: "#e3c9a8" }
+      { nome: "Profundo", minutos: 106, rotulo: "1h46", cor: "#43512c" },
+      { nome: "REM", minutos: 54, rotulo: "54 min", cor: "#c0562f" },
+      { nome: "Leve + acordado", minutos: 186, rotulo: "3h06", cor: "#9aa87c" }
     ],
-    nota: "Qualidade 5 de 5 na faixa. A média da semana (75) mostra o problema: a noite de sábado foi boa, as dos dias úteis é que puxam para baixo."
+    nota: "Noite curta e fora da rotina (03:20–09:10), no repouso pós-procedimento. O profundo foi bom (1h46), mas o REM ficou em 54 min. No mês, a média é 6h06 e pontuação 74 — regularidade é o gargalo, não a qualidade das fases."
   },
   sinaisVitais: [
-    { nome: "Frequência respiratória", valor: "15 rpm", faixa: true },
-    { nome: "FC de repouso", valor: "76 bpm", faixa: true },
+    { nome: "Frequência respiratória", valor: "16 rpm", faixa: true },
+    { nome: "FC de repouso", valor: "79 bpm", faixa: true },
     { nome: "Variabilidade (VFC)", valor: "25 ms", faixa: true },
-    { nome: "Temperatura da pele", valor: "−0,2 °C", faixa: true },
+    { nome: "Temperatura da pele", valor: "−0,1 °C", faixa: true },
     { nome: "Oxigênio no sangue", valor: "não monitorado", faixa: false }
   ],
   treinoCardio: {
